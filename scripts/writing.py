@@ -38,6 +38,9 @@ AUTHOR_SOURCE_SUFFIXES = {".html", ".txt", ".md"}
 BLANK_SOURCE_FORMATS = ("md", "html", "txt")
 CANONICAL_ENTRY_SOURCE_NAMES = {"entry.html", "entry.txt", "entry.md"}
 BLOGS = ("sfi", "venture")
+# The writing folder may instead keep both journals in one folder, each manuscript named NNNN-sfi-... or NNNN-venture-...
+SHARED_SOURCE_DIR = "sfi_venture"
+SHARED_SOURCE_NAME = re.compile(r"^(\d{4})-(sfi|venture)-")
 STATUSES = ("draft", "unpublished", "published")
 RESERVED_VENTURE_SLUGS = {"about", "index", "parks", "trails", "travels"}
 SOURCE_CONFIG = ".writing-source.local.json"
@@ -263,7 +266,7 @@ def parse_csv(value: str | None, *, lower: bool = False) -> list[str]:
 
 
 def title_from_source(source: Path) -> str:
-    stem = re.sub(r"^\d{4}[-_ ]+", "", source.stem)
+    stem = re.sub(r"^\d{4}[-_ ]+(?:(?:sfi|venture)[-_ ]+)?", "", source.stem)
     words = re.sub(r"[-_]+", " ", stem).strip()
     return words or "untitled"
 
@@ -562,8 +565,13 @@ def external_document(source: Path, blog: str, root: Path) -> Path:
     if not candidate.is_absolute():
         candidate = source_root / candidate
     candidate = candidate.resolve()
-    if not candidate.is_relative_to(source_root / blog):
-        raise WritingError(f"source must be inside the configured writing/{blog}/ folder")
+    shared = source_root / SHARED_SOURCE_DIR
+    if candidate.is_relative_to(shared):
+        named = SHARED_SOURCE_NAME.match(candidate.name)
+        if named and named.group(2) != blog:
+            raise WritingError(f"{candidate.name} is named as a {named.group(2)} manuscript, not {blog}")
+    elif not candidate.is_relative_to(source_root / blog):
+        raise WritingError(f"source must be inside the configured writing/{blog}/ or writing/{SHARED_SOURCE_DIR}/ folder")
     if not candidate.is_file() or candidate.suffix.lower() not in SUPPORTED_SOURCE_SUFFIXES:
         raise WritingError("source must be an existing .docx, .html, .htm, .txt, or .md document")
     if candidate.name.startswith("~$"):
@@ -668,8 +676,9 @@ def stage_external_post(post: AuthorPost, source: Path, destination: Path, root:
 def command_source(arguments: argparse.Namespace, root: Path) -> int:
     if arguments.path is not None:
         candidate = arguments.path.expanduser().resolve()
-        if not candidate.is_dir() or not all((candidate / blog).is_dir() for blog in BLOGS):
-            raise WritingError("source folder must contain sfi/ and venture/ directories")
+        separate = all((candidate / blog).is_dir() for blog in BLOGS)
+        if not candidate.is_dir() or not (separate or (candidate / SHARED_SOURCE_DIR).is_dir()):
+            raise WritingError(f"source folder must contain sfi/ and venture/ directories, or {SHARED_SOURCE_DIR}/")
         if candidate == root or candidate.is_relative_to(root) or root.is_relative_to(candidate):
             raise WritingError("source folder must be separate from the website repository")
         assert_local_destination(root / SOURCE_CONFIG, root)
@@ -885,6 +894,11 @@ def create_music(arguments: argparse.Namespace) -> dict[str, str] | None:
 
 
 def command_draft(arguments: argparse.Namespace, root: Path) -> int:
+    # A manuscript named NNNN-sfi-... or NNNN-venture-... already says its entry and journal.
+    named = SHARED_SOURCE_NAME.match(arguments.source.name) if arguments.source else None
+    if named:
+        arguments.entry = arguments.entry or named.group(1)
+        arguments.blog = arguments.blog or named.group(2)
     entry = arguments.entry or next_entry(root)
     if arguments.source and arguments.source_format:
         raise WritingError("choose either --source or --format, not both")
@@ -1960,43 +1974,91 @@ def music_line(music: object, *, rendered_html: bool) -> str:
     return f"{line} — {url}" if is_http_url(url) else line
 
 
+# The look every email shares, mirrored from src/lib/email-layout.ts (change both together; `pnpm emails` previews
+# them). Email clients ignore stylesheets, so every style is inline and the layout is tables. Header images load from
+# the live site, so they show once the site is deployed.
+EMAIL_SITE = "https://aaronwriight.com"
+EMAIL_COLORS = {"paper": "#fdfaf3", "sand": "#f5efe2", "ink": "#2b2925", "muted": "#7a7265", "rule": "#e4dccb"}
+EMAIL_SERIF = "Georgia, 'Times New Roman', serif"
+EMAIL_BRANDS = {
+    "sfi": {"header": "/brand/scope-for-imagination/email-header.jpg", "name": "Scope for Imagination", "accent": "#b7791f", "home": "/scope-for-imagination"},
+    "venture": {"header": "/brand/venture/email-header.jpg", "name": "Venture", "accent": "#586e75", "home": "/venture"},
+}
+
+
+def email_paragraph(content: str, style: str = "") -> str:
+    return (f'<p style="margin:0 0 18px;font-family:{EMAIL_SERIF};font-size:17px;line-height:1.6;'
+            f'color:{EMAIL_COLORS["ink"]};{style}">{content}</p>')
+
+
+def email_layout(brand: str, preheader: str, body: str, footer: str) -> str:
+    look = EMAIL_BRANDS[brand]
+    c = EMAIL_COLORS
+    pad = "&#847;&zwnj;&nbsp;" * 3
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<meta name="color-scheme" content="light only"><title>{look["name"]}</title></head>'
+        f'<body style="margin:0;padding:0;background:{c["sand"]};">'
+        f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{preheader}{pad}</div>'
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{c["sand"]};"><tr><td align="center" style="padding:24px 12px;">'
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:{c["paper"]};border:1px solid {c["rule"]};">'
+        f'<tr><td><a href="{EMAIL_SITE}{look["home"]}"><img src="{EMAIL_SITE}{look["header"]}" width="600" alt="{look["name"]}" style="display:block;width:100%;height:auto;border:0;"></a></td></tr>'
+        f'<tr><td style="padding:32px 36px 12px;">{body}</td></tr>'
+        f'<tr><td style="padding:0 36px 30px;"><p style="margin:0;padding-top:18px;border-top:1px solid {c["rule"]};font-family:{EMAIL_SERIF};font-size:13px;line-height:1.55;color:{c["muted"]};">{footer}</p></td></tr>'
+        '</table></td></tr></table></body></html>'
+    )
+
+
 def newsletter_for_post(post: dict[str, Any]) -> dict[str, str]:
     entry = str(post["entry"])
     title = str(post["title"])
     subtitle = str(post["subtitle"])
-    path = f"/venture/{post['slug']}" if post.get("blog") == "venture" else f"/scope-for-imagination/{entry}"
+    brand = "venture" if post.get("blog") == "venture" else "sfi"
+    journal = EMAIL_BRANDS[brand]["name"]
+    accent = EMAIL_BRANDS[brand]["accent"]
+    path = f"/venture/{post['slug']}" if brand == "venture" else f"/scope-for-imagination/{entry}"
     subject = f"{title}: {subtitle}"
-    preview = str(post.get("excerpt") or f"A new Scope for Imagination entry: {subtitle}")[:160]
+    excerpt = str(post.get("excerpt") or "")
+    preview = (excerpt or f"A new {journal} entry: {subtitle}")[:160]
     url_placeholder = "[[ENTRY_URL]]"
     unsubscribe = "{{{RESEND_UNSUBSCRIBE_URL}}}"
     details = f"{display_date(str(post['date']))} • {post['location']} • {entry}"
     music_html = music_line(post.get("music"), rendered_html=True)
     music_text = music_line(post.get("music"), rendered_html=False)
-    email_html = (
-        "<p>Hello {{{contact.first_name|there}}},</p>"
-        "<p>There is a new entry in <em>Scope for Imagination</em>.</p>"
-        f"<h1>{html.escape(title)}</h1>"
-        f"<p><em>{html.escape(subtitle)}</em></p>"
-        f"<p>{html.escape(details)}</p>"
-        f"{music_html}"
-        f'<p><a href="{url_placeholder}">Read entry {entry} →</a></p>'
-        f'<p><small><a href="{unsubscribe}">Unsubscribe</a></small></p>'
-    )
-    text_details = f"{details}\n{music_text}" if music_text else details
+    muted = f'font-size:14px;color:{EMAIL_COLORS["muted"]};'
+    body = "".join([
+        email_paragraph("Hi {{{contact.first_name|there}}},"),
+        email_paragraph(f"A new entry is up in <em>{html.escape(journal)}</em>."),
+        email_paragraph(html.escape(details), f"margin-bottom:6px;{muted}letter-spacing:0.04em;"),
+        f'<h1 style="margin:0 0 4px;font-family:{EMAIL_SERIF};font-size:30px;font-weight:normal;line-height:1.2;color:{EMAIL_COLORS["ink"]};">{html.escape(title)}</h1>',
+        email_paragraph(f"<em>{html.escape(subtitle)}</em>", "font-size:19px;"),
+        email_paragraph(html.escape(excerpt)) if excerpt else "",
+        email_paragraph(f"Listening to: {music_html[3:-4]}", muted) if music_html else "",
+        '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 26px;">'
+        f'<tr><td style="background:{accent};border-radius:3px;"><a href="{url_placeholder}" style="display:inline-block;padding:12px 22px;'
+        f'font-family:{EMAIL_SERIF};font-size:16px;font-style:italic;color:#ffffff;text-decoration:none;">Read entry {entry}</a></td></tr></table>',
+        email_paragraph("Thank you for reading, as always. Replies come straight to me."),
+        email_paragraph("Aaron"),
+    ])
+    footer = (f"You're receiving this because you joined the {html.escape(journal)} list at aaronwriight.com. "
+              f'<a href="{unsubscribe}" style="color:inherit;">Unsubscribe</a> any time.')
+    text_details = f"{details}\nListening to: {music_text}" if music_text else details
     email_text = (
-        "Hello {{{contact.first_name|there}}},\n\n"
-        "There is a new entry in Scope for Imagination.\n\n"
+        "Hi {{{contact.first_name|there}}},\n\n"
+        f"A new entry is up in {journal}.\n\n"
         f"{subject}\n{text_details}\n\n"
-        f"Read entry {entry}: {url_placeholder}\n\n"
+        + (f"{excerpt}\n\n" if excerpt else "")
+        + f"Read entry {entry}: {url_placeholder}\n\n"
+        "Thank you for reading, as always. Replies come straight to me.\n\nAaron\n\n"
         f"Unsubscribe: {unsubscribe}\n"
     )
     return {
         "entry": entry,
         "path": path,
-        "name": f"SFI {entry}: {subtitle}",
+        "name": f"{'Venture' if brand == 'venture' else 'SFI'} {entry}: {subtitle}",
         "subject": subject,
         "previewText": preview,
-        "html": email_html,
+        "html": email_layout(brand, html.escape(preview), body, footer),
         "text": email_text,
     }
 

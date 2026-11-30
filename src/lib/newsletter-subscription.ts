@@ -1,6 +1,6 @@
 import { jsonMessage } from "@/lib/api-response";
 import { emailPattern, ResendContactError, sendResendEmail, upsertResendContact } from "@/lib/resend-contacts";
-import { renderWelcomeEmail, type WelcomeEmail } from "@/lib/welcome-email";
+import { renderWelcomeEmail, senderAs, type WelcomeEmail } from "@/lib/welcome-email";
 
 export async function readNewsletterBody(request: Request): Promise<Record<string, unknown> | null> {
   try {
@@ -70,7 +70,7 @@ export function createNewsletterSubscription({
     if (created && from) {
       try {
         await sendResendEmail({
-          apiKey, from, to: email, replyTo: process.env.SFI_NEWSLETTER_REPLY_TO?.trim() || undefined,
+          apiKey, from: senderAs(from, welcome.fromName), to: email, replyTo: process.env.SFI_NEWSLETTER_REPLY_TO?.trim() || undefined,
           ...renderWelcomeEmail(welcome, firstName),
         });
       } catch (error) {

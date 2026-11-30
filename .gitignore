@@ -20,6 +20,8 @@ __pycache__/
 /brand-package/
 /.brand-package.tmp/
 /.writing-workspace/
+# pnpm emails: rendered welcome and journal-entry emails, rebuilt each run
+/emails/preview/
 
 # next.js
 .next/

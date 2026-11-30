@@ -2,6 +2,21 @@
 
 This is the canonical guide for writing both **Scope for Imagination (SFI)** and **Venture** posts. Run commands from the repository root.
 
+## Quick version: posting a new entry
+
+Write the post in Word in `~/Desktop/life/writing/sfi_venture/`, named `NNNN-sfi-short_name.docx` (or `NNNN-venture-...`). The number and the journal come from the name. Then, from this folder:
+
+```sh
+pnpm writing draft --source sfi_venture/0003-sfi-postering.docx   # answers the prompts: title, subtitle, location, tags…
+pnpm writing review 0003        # lists anything still blocking publication
+pnpm writing view 0003          # opens a private preview in the browser
+pnpm writing publish 0003       # writes the public files into content/ and public/
+git add content public && git commit -m "SFI 0003: postering" && git push   # Vercel deploys it
+pnpm writing newsletter 0003    # after the post is live: a draft email in Resend to review and send there
+```
+
+Changed the Word file after drafting? `pnpm writing refresh 0003`, then review and `publish 0003 --replace`. Metadata (title, tags, location, music) lives in the `post.json` path that `review` prints. `newsletter` needs `RESEND_API_KEY` and `RESEND_SFI_SEGMENT_ID` in `.env.local`. Nothing is emailed automatically: the command makes a draft and Resend sends it when you press send (or pass `--send`).
+
 ## External manuscripts: the current workflow
 
 Your personal writing folder is the ground truth for both journals. The pipeline **only reads it**: it never creates, replaces, renames, or deletes an external manuscript. Author metadata and disposable conversion files stay in the ignored `.writing-workspace/` directory; generated website records stay in `content/`.
@@ -13,7 +28,7 @@ pnpm writing source "/absolute/path/to/personal/writing"
 pnpm writing source
 ```
 
-The folder must contain `sfi/` and `venture/`. Configuration goes into ignored `.writing-source.local.json`; `WRITING_SOURCE_ROOT` overrides it when needed. Do not commit this machine-specific file. No source symlink is needed, and publishing rejects symlinked destinations that could modify external files.
+The folder must contain `sfi/` and `venture/`, or one shared `sfi_venture/` folder whose manuscripts are named `NNNN-sfi-...` or `NNNN-venture-...` (the draft command then takes the entry and the journal from the name). Configuration goes into ignored `.writing-source.local.json`; `WRITING_SOURCE_ROOT` overrides it when needed. Do not commit this machine-specific file. No source symlink is needed, and publishing rejects symlinked destinations that could modify external files.
 
 Create or edit a manuscript in that personal folder using your usual editor. Then register **one explicitly chosen manuscript**:
 

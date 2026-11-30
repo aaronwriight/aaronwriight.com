@@ -173,11 +173,20 @@ await test("a brand-new subscriber is welcomed once the contact is saved", async
   assert.match(requests[1].url, /\/emails$/);
   const email = JSON.parse(requests[1].options.body);
   assert.equal(email.to, "reader@example.com");
-  assert.equal(email.from, "Aaron <news@updates.example.com>");
-  assert.equal(email.subject, "Welcome to the creative newsletter");
-  assert.match(email.html, /Hello &lt;Reader&gt;,/);
+  assert.equal(email.from, "Aaron Wright <news@updates.example.com>");
+  assert.equal(email.subject, "Welcome! Thanks for following along");
+  assert.match(email.html, /Hi &lt;Reader&gt;, welcome!/);
   assert.match(email.text, /\/creative\/newsletter/);
   assert.equal(email.reply_to, undefined);
+});
+
+await test("each list's welcome email signs as that list, from the one sending address", async () => {
+  process.env.SFI_NEWSLETTER_FROM = "Scope for Imagination <news@updates.example.com>";
+  responses.push(upstream(201), upstream(200), upstream(201), upstream(200));
+  assert.equal((await photography(request({ email: "reader@example.com" }))).status, 200);
+  assert.equal((await sfi(request({ email: "reader@example.com" }))).status, 200);
+  assert.equal(JSON.parse(requests[1].options.body).from, "Frame it Wright Photography <news@updates.example.com>");
+  assert.equal(JSON.parse(requests[3].options.body).from, "Scope for Imagination <news@updates.example.com>");
 });
 
 await test("existing contacts are not welcomed again", async () => {

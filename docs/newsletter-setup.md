@@ -42,6 +42,8 @@ SANITY_API_WRITE_TOKEN=...
 
 Until the relevant variables are configured, each signup form safely reports that signup is still being configured.
 
+Welcome emails go out only when `SFI_NEWSLETTER_FROM` is set in Vercel. Every list sends from that one address, under its own name: Scope for Imagination keeps the name in the variable, the creative newsletter signs as "Aaron Wright", and Frame it Wright's as "Frame it Wright Photography" (`fromName` in `src/lib/welcome-email.ts`).
+
 ## Before Launch
 
 - Revoke any API key that has been pasted into chat or a public issue, then create a fresh key for Vercel.
@@ -92,3 +94,14 @@ node --test scripts/test_newsletter.mjs
 Tests intercept every Resend request and use fake credentials. They cover validation, separate audiences, pending writes, existing contacts, partial failures, error privacy, and unsubscribe behavior. They do not verify a live account, domain, delivery, or contact property configuration.
 
 The payloads follow Resend's [Create Contact](https://resend.com/docs/api-reference/contacts/create-contact), [Update Contact](https://resend.com/docs/api-reference/contacts/update-contact), and [Add Contact to Segment](https://resend.com/docs/api-reference/contacts/add-contact-to-segment) APIs. Resend documents the [global subscription setting](https://resend.com/blog/unsubscribe-topics); this integration retains that existing global unsubscribe model. Documentation reviewed 2026-10-10.
+
+## The emails themselves
+
+Run `pnpm emails`, then open `emails/preview/index.html` to see every email side by side as subscribers will get it.
+
+- **Welcome emails** (sent automatically on sign-up): words in `src/lib/welcome-email.ts`.
+- **New journal entry** (`pnpm writing newsletter NNNN`): words in `newsletter_for_post` in `scripts/writing.py`. The template is saved when an entry is published, so a change reaches the next entry you publish.
+- **Broadcasts sent by hand**: `emails/photography-update.html` (to the Creative Updates segment; Frame it Wright subscribers are the ones tagged `creative_interest = photography`) and `emails/creative-roundup.html`. In Resend, create a broadcast, switch the editor to HTML, paste the file, and fill in every highlighted [bracket].
+- **Client replies** from frameitwright@gmail.com: `emails/replies.md`.
+
+All of them share one look, `src/lib/email-layout.ts`, mirrored in `scripts/writing.py`.
