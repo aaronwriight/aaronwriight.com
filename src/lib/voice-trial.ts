@@ -15,3 +15,31 @@ export const typeScaleTrial = true;
 // with a picture floated beside the text (the project pages) keep full-width text, so the text still meets the picture.
 // Set to false to end the trial (.measure in globals.css).
 export const readingMeasureTrial = false;
+
+// Trial: one top bar instead of two. On the home page it lists the worlds, as before; inside a world the name reads
+// "aaron wright / science" (the world's name opens a menu of the others) and the right side lists that world's pages,
+// then contact. The sand-coloured section bar goes away. Set to false to put back the site bar over the section bar
+// (OneBar in src/components/site/site-bars.tsx; .one-bar in globals.css).
+export const oneBarTrial = true;
+
+// Which one bar: "pages" (the name alone on the left, this world's pages and contact on the right, the worlds in the
+// middle of the footer), "side" (the home page's bar everywhere, this world's pages in a menu down the right of the page)
+// or "path" (the first trial, the name as a path, "aaron wright / science").
+export const oneBarStyle: "pages" | "side" | "path" = "side";
+
+// For "side": which side of the page the menu runs down.
+export const sidePanel: "left" | "right" = "left";
+
+// For "side": the sand banner back under the top bar on science's and creative's pages, with no menu in it. "line":
+// the world's name on the left ("embodied conversation", "creative") and a line about it on the right. "quote": a line
+// centred (science's central question; creative's Anne of Green Gables). "off": no banner. (SectionBanner in
+// src/components/site/site-bars.tsx.)
+export const sectionBanner: "line" | "quote" | "off" = "line";
+
+// The banner's colour: "sand" (the footer's, as the old section bar had it) or "dark" (a deep brown with light text).
+export const sectionBannerTone: "sand" | "dark" = "sand";
+
+// Where the home page's Anne of Green Gables quote (always the whole of it) sits: "banner" (the sand band under the top
+// bar, as before), "below" (under the plaques, narrower than their row), "wide" (under the plaques, as wide as their
+// row, with a little more room above) or "footer" (the sand band just above the footer).
+export const homeQuote: "banner" | "below" | "wide" | "footer" = "banner";

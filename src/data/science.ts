@@ -5,7 +5,7 @@ const framings = {
   conversation: {
     name: "embodied conversation",
     title: "Embodied Conversation",
-    line: "how cognitive, social, affective, and interoceptive processes shape human communication",
+    line: "the cognitive, social, affective, and interoceptive processes underlying human communication",
   },
   communication: {
     name: "embodied communication",
@@ -28,9 +28,9 @@ export const researchTrails = [
     // Wording from the embodied-placards handoff; ask Aaron before changing it.
     placard: "inference",
     relation: ["Self", "←", "Other"],
-    gloss: "Understanding and intuiting others",
+    gloss: "Interpreting and intuiting others",
     question:
-      "How do we infer others’ internal and physiological states, and how do our own shape these inferences?",
+      "How do we infer others’ internal and physiological states, and how do our own states shape these inferences?",
   },
   {
     title: "Interoceptive regulation",
@@ -44,7 +44,7 @@ export const researchTrails = [
     title: "Interpersonal coordination",
     placard: "coordination",
     relation: ["Self", "↔", "Other"],
-    gloss: "Aligning with others",
+    gloss: "Aligning and synchronizing with others",
     question:
       "How do speakers align their internal and physiological states and behavior to facilitate conversation?",
   },

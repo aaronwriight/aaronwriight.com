@@ -6,7 +6,7 @@
 export type EmailBrand = "creative" | "photography" | "scope" | "venture";
 
 const brands: Record<EmailBrand, { header: string; name: string; accent: string; site: string }> = {
-  creative: { header: "/brand/email-header.jpg", name: "Aaron Wright", accent: "#6f8200", site: "https://aaronwriight.com/creative" },
+  creative: { header: "/brand/email-header.jpg", name: "Aaron Wright", accent: "#954f72", site: "https://aaronwriight.com/creative" },
   photography: { header: "/brand/frame-it-wright-photography/email-header.jpg", name: "Frame it Wright Photography", accent: "#b7791f", site: "https://frameitwright.com" },
   scope: { header: "/brand/scope-for-imagination/email-header.jpg", name: "Scope for Imagination", accent: "#b7791f", site: "https://aaronwriight.com/scope-for-imagination" },
   venture: { header: "/brand/venture/email-header.jpg", name: "Venture", accent: "#586e75", site: "https://aaronwriight.com/venture" },

@@ -35,24 +35,25 @@ const icons: Record<Placard, React.ReactNode> = {
 };
 
 // The three research trails as tabs: each tab is its embodied-conversation placard (.placard in globals.css), three
-// across, stacked on phones. Below, the chosen trail's question between two rules in its placard's hue, like the
+// across, stacked on phones. Below, the chosen trail's question between two plain rules (only the placards carry the hues), like the
 // central question's above, then its paragraph.
-// Every panel is in the page, hidden until chosen.
+// Every panel is in the page, hidden until chosen. Nothing is chosen at first: the page opens on three even placards,
+// and choosing the open one again closes it.
 export function ResearchTrailTabs({ trails }: { trails: Trail[] }) {
-  const [chosen, setChosen] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
   const id = useId();
 
   function onKeyDown(event: React.KeyboardEvent) {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
-    const next = (chosen + step + trails.length) % trails.length;
+    const next = chosen === null ? (step > 0 ? 0 : trails.length - 1) : (chosen + step + trails.length) % trails.length;
     setChosen(next);
     document.getElementById(`${id}-tab-${next}`)?.focus();
   }
 
   return (
-    <div className="my-9">
+    <div className="placards-wrap my-9">
       <div role="tablist" aria-label="Research trails" onKeyDown={onKeyDown} className="placards not-prose">
         {trails.map((trail, index) => {
           const [from, arrow, to] = trail.relation;
@@ -64,8 +65,8 @@ export function ResearchTrailTabs({ trails }: { trails: Trail[] }) {
               role="tab"
               aria-selected={index === chosen}
               aria-controls={`${id}-panel-${index}`}
-              tabIndex={index === chosen ? 0 : -1}
-              onClick={() => setChosen(index)}
+              tabIndex={index === (chosen ?? 0) ? 0 : -1}
+              onClick={() => setChosen(index === chosen ? null : index)}
               className={`placard placard--${trail.placard}`}
             >
               {icons[trail.placard]}
@@ -87,9 +88,9 @@ export function ResearchTrailTabs({ trails }: { trails: Trail[] }) {
           hidden={index !== chosen}
           className={`research-panel placard--${trail.placard}`}
         >
-          <p className="rule-label rule-label--hue not-prose">Research question</p>
+          <p className="rule-label not-prose">Research question</p>
           <p className="research-panel-question not-prose">{trail.question}</p>
-          <span className="research-rule research-rule--hue" aria-hidden="true" />
+          <span className="research-rule" aria-hidden="true" />
           {trail.body}
         </div>
       ))}

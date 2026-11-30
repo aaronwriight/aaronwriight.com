@@ -88,6 +88,7 @@ html.dark {
   --venture-map-halo: #ffffff;
   --venture-map-marker-outline: #ffffff;
   --venture-map-muted-marker: #a8a29e;
+  --venture-marker: #954f72;
 }
 
 html.dark {
@@ -100,6 +101,7 @@ html.dark {
   --venture-map-halo: #0c0a09;
   --venture-map-marker-outline: #0c0a09;
   --venture-map-muted-marker: #78716c;
+  --venture-marker: #d693c4;
 }
 
 .venture-terrain-layer {
@@ -251,6 +253,13 @@ html.dark input:-webkit-autofill, html.dark textarea:-webkit-autofill, html.dark
     opacity: 0;
     transform: translateY(-4px);
   }
+}
+
+/* A branch open from the start (the side menu's, holding the page you are on) shows without animating. */
+.navigation-submenu[data-instant],
+.navigation-submenu[data-instant] > .navigation-submenu-clip > ul > .navigation-branch > .navigation-row { transition: none; }
+@starting-style {
+  .navigation-submenu[data-instant][data-expanded="true"] > .navigation-submenu-clip > ul > .navigation-branch > .navigation-row { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -750,8 +759,8 @@ html.dark .site-section-bar, html.dark .site-footer { border-color: var(--color-
 .research-subquestion { font-style: italic; font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.3; text-wrap: pretty; color: var(--site-text-primary); }
 
 /* Trial (smoothHeaderSections in src/components/site/site-content.tsx): the creative family's page titles and section
-   headings in Frame it Wright's italic, unspaced and a little larger, while science keeps the upright, spaced ones. */
-.headers-smooth .page-title { font-style: italic; font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.005em; }
+   headings in the upright serif (no longer italic), unspaced and a little larger, while science keeps its spaced ones. */
+.headers-smooth .page-title { font-style: normal; font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.005em; }
 /* Trial (smoothMenusTrial in src/components/site/site-bars.tsx): the home page's and the creative world's menu links in
    the upright serif, Frame it Wright's in the serif italic, a size up to match the mono's presence; their drop-downs
    keep their own size. */
@@ -769,7 +778,7 @@ html.dark .site-section-bar, html.dark .site-footer { border-color: var(--color-
 .headers-mono .page-title { font-family: var(--font-mono); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.12em; }
 article.prose.headers-mono h2:not(:where(.not-prose, .not-prose *)), .headers-mono .section-heading { font-family: var(--font-mono); font-weight: 500; font-size: 0.88rem; letter-spacing: 0.12em; }
 .headers-mono .research-label { font-family: var(--font-mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.1em; }
-article.prose.headers-smooth h2:not(:where(.not-prose, .not-prose *)), .headers-smooth .section-heading { font-style: italic; font-weight: 500; font-size: 1.55rem; line-height: 1.15; letter-spacing: 0; }
+article.prose.headers-smooth h2:not(:where(.not-prose, .not-prose *)), .headers-smooth .section-heading { font-style: normal; font-weight: 500; font-size: 1.55rem; line-height: 1.15; letter-spacing: 0; }
 /* The trails are set in 1.25rem under the central question, the same step as the timeline's secondary entries. */
 .prose ul.research-trails { list-style: none; padding-left: 1.25rem; }
 .prose ul.research-trails > li { padding-left: 0; margin-block: 1.4rem; }
@@ -883,6 +892,10 @@ html.dark .reading-panel { border-color: var(--color-stone-700); }
   letter-spacing: 0.06em;
   text-transform: lowercase;
 }
+/* At night a tag's box darkens with the page, as science's placards do, so its colour still reads. */
+html.dark .tag-box { background: #1c1917; box-shadow: 0 0 0 1px #57534e; }
+:root { --tag-venture: #586e75; }
+html.dark { --tag-venture: #93a1a1; }
 
 /* Project figures (src/components/science/project-figure.tsx) keep their white ground at night, dimmed a little so a
    bright figure does not glare off the dark page. */
@@ -932,7 +945,7 @@ html.dark :is(.rule-label, .research-rule) { --rule-color: #57534e; }
 .rule-label--hue { color: var(--ink-l); }
 :is(.rule-label--hue, .research-rule--hue), html.dark :is(.rule-label--hue, .research-rule--hue) { --rule-color: var(--hue); }
 html.dark .rule-label--hue { color: var(--ink-d); }
-.research-panel-question { max-width: 46rem; margin: 0 auto; text-align: center; font-style: italic; font-weight: 500; font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.35; text-wrap: balance; color: var(--site-text-primary); }
+.research-panel-question { max-width: 46rem; margin: 0 auto; text-align: center; font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 2.1vw, 1.65rem); line-height: 1.3; text-wrap: balance; color: var(--site-text-primary); }
 .research-central-question { max-width: 46rem; margin: 0 auto; font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 2.1vw, 1.65rem); line-height: 1.3; text-wrap: balance; color: var(--site-text-primary); }
 .research-verb { text-decoration: underline; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 /* The chosen trail's question and paragraph, under the placards. */
@@ -941,12 +954,14 @@ html.dark .rule-label--hue { color: var(--ink-d); }
 .research-panel > :last-child { margin-bottom: 0; }
 /* Side by side, they move like the front door's plaques: the one pointed at widens (no lift, no shadow) and its icon
    comes up from faint to full. While nothing is pointed at, the chosen one stays wide. Names and glosses keep to one
-   line so a placard's height never changes as it narrows; below 64rem there isn't room for that, so they share the
+   line so a placard's height never changes as it narrows; in a column under 62rem there isn't room for that, so they share the
    row evenly (and stack below 40rem). */
 .placard svg { opacity: 0.55; transition: opacity 0.4s ease; }
 .placard:is(:hover, :focus-visible, [aria-selected="true"]) svg { opacity: 1; }
 @media (min-width: 40rem) { .placards { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 64rem) {
+/* Measured on the column the placards sit in, not the window, so a side menu beside the page leaves them even too. */
+.placards-wrap { container-type: inline-size; }
+@container (min-width: 62rem) {
   .placards { display: flex; }
   .placard { flex: 1 1 0; min-width: 0; transition: flex-grow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease; }
   .placard :is(.placard-name, .placard-gloss) { white-space: nowrap; }
@@ -1034,3 +1049,92 @@ html.dark .timeline-track { --tl-line: #57534e; --tl-box: rgb(28 25 23 / 0.78); 
 /* Boxes the edges cut off fade back. */
 .timeline-slider[data-ready] .timeline-moment:not(.is-shown) { opacity: 0.4; }
 @media (prefers-reduced-motion: reduce) { .timeline-moment { transition: none; } }
+
+/* Trial (oneBarTrial in src/lib/voice-trial.ts): one top bar. A page that draws it (its shell's SectionBar) hides the
+   site's own bar of worlds; the home page, which draws none, keeps that one. The name is a path, "aaron wright /
+   science", in the name's own serif; the world's name opens a menu of the other worlds, from the left. */
+body:has(.one-bar) .site-bar--worlds { display: none; }
+.one-bar-path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.55rem; font-family: var(--font-serif); font-size: 1rem; letter-spacing: 0.1em; text-transform: lowercase; color: var(--site-text-primary); }
+.one-bar-path a { color: var(--site-text-primary); }
+.one-bar-path a:hover { color: var(--color-olive); text-decoration: none; }
+.one-bar-rule { color: var(--site-text-auxiliary); letter-spacing: 0; }
+.one-bar-world .site-nav-drop { left: -1rem; right: auto; min-width: 12rem; letter-spacing: 0.02em; }
+.one-bar-world .site-nav-caret { letter-spacing: 0; }
+.one-bar-dot { color: var(--site-text-auxiliary); }
+/* The bar sits on plain paper: the creative pages' contours start below it. */
+.one-bar { position: relative; z-index: 1; background: var(--color-paper); }
+.one-bar .one-bar-dot { padding-inline: 0.1rem; }
+/* "pages": the worlds in the middle of the footer. The footer's row becomes three columns so they sit centred. */
+.footer-row:has(.footer-worlds) { display: grid; grid-template-columns: 1fr auto 1fr; }
+.footer-row:has(.footer-worlds) .footer-end { justify-self: end; }
+.footer-worlds { display: flex; align-items: baseline; font-family: var(--font-serif); font-size: 1rem; letter-spacing: 0.04em; text-transform: lowercase; }
+.footer-worlds a { color: var(--site-text-primary); }
+.footer-worlds a:hover { color: var(--color-olive); text-decoration: none; }
+.footer-worlds a[aria-current="page"] { color: var(--color-olive); }
+.footer-worlds-rule { margin-inline: 0.75rem; color: var(--site-text-auxiliary); }
+@media (max-width: 639px) {
+  .footer-row:has(.footer-worlds) { grid-template-columns: 1fr; justify-items: center; }
+  .footer-row:has(.footer-worlds) .footer-end { justify-self: center; }
+  .footer-worlds { order: -1; }
+}
+/* "side": the page with its section's menu down the left or right (data-side); on phones the menu sits above the page. */
+.side-layout { display: grid; gap: 2rem; }
+.side-layout > .side-menu { order: -1; }
+@media (min-width: 48rem) {
+  .side-layout { grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3.5rem; align-items: start; }
+  .side-layout > .side-menu { order: 0; position: sticky; top: 2rem; padding-left: 1.5rem; border-left: 1px solid rgb(120 100 80 / 0.2); }
+  .side-layout[data-side="left"] { grid-template-columns: 13rem minmax(0, 1fr); }
+  .side-layout[data-side="left"] > .side-menu { order: -1; padding-left: 0; padding-right: 1.5rem; border-left: 0; border-right: 1px solid rgb(120 100 80 / 0.2); }
+}
+.side-menu-name { margin: 0 0 0.9rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--site-text-auxiliary); font-family: var(--font-mono); }
+.side-menu .site-navigation { font-size: inherit; color: inherit; }
+.side-menu[data-voice="mono"] .site-navigation a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; }
+.side-menu[data-voice="smooth"] .site-navigation a { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.01em; }
+/* Nested pages step in by a little less than the old side menu, and the serif a size down, so three levels fit. */
+.side-menu .navigation-submenu-clip > ul { margin-left: 0.3rem; padding-left: 0.7rem; }
+.side-menu[data-voice="smooth"] .navigation-submenu a { font-size: 0.95rem; }
+.side-menu .site-navigation a { color: var(--site-text-primary); }
+.side-menu .site-navigation a[aria-current="page"] { color: var(--color-olive); }
+.side-menu .site-navigation .navigation-submenu a { color: var(--site-text-secondary); }
+.side-menu .site-navigation .navigation-submenu a[aria-current="page"] { color: var(--color-olive); }
+/* The way back, under the pages: small and grey, as the old side menu had it. */
+.side-menu-back { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; margin-top: 1.4rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: lowercase; }
+.side-menu-back a { color: var(--site-text-secondary); white-space: nowrap; }
+.side-menu-back a:hover { color: var(--color-olive); text-decoration: none; }
+.side-menu[data-voice="mono"] .side-menu-back { font-family: var(--font-mono); font-size: 0.68rem; }
+.side-menu[data-voice="smooth"] .side-menu-back { font-family: var(--font-serif); font-size: 0.9rem; letter-spacing: 0.01em; }
+.side-menu[data-voice="smooth"] .side-menu-name { font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; letter-spacing: 0.02em; text-transform: lowercase; }
+/* The sand banner without a menu (sectionBanner). */
+.section-banner > .site-wrap { min-height: 3.6rem; }
+.section-banner-name { font-family: var(--font-serif); font-style: normal; font-size: 1.35rem; line-height: 1.1; color: var(--site-text-primary); }
+.section-banner-line { font-family: var(--font-serif); font-style: normal; font-size: 0.95rem; color: var(--site-text-secondary); text-align: right; }
+.section-banner-quote { max-width: 60rem; font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; line-height: 1.5; color: var(--site-text-primary); text-wrap: balance; }
+.section-banner[data-banner="quote"] .section-banner-quote:has(b) { font-size: 0.95rem; color: var(--site-text-secondary); }
+.section-banner-quote b { font-weight: 500; color: var(--site-text-primary); }
+.section-banner-source { font-family: var(--font-serif); font-style: italic; font-size: 0.75rem; color: var(--site-text-auxiliary); }
+/* The banner in "dark" (sectionBannerTone): a deep brown band with light text, darker still at night. */
+.section-banner[data-tone="dark"] { background: #2a231c; border-bottom-color: transparent; }
+html.dark .section-banner[data-tone="dark"] { background: #0d0a07; border-bottom-color: rgb(255 255 255 / 0.06); }
+.section-banner[data-tone="dark"] :is(.section-banner-name, .section-banner-quote b) { color: #f5efe2; }
+.section-banner[data-tone="dark"] :is(.section-banner-line, .section-banner-quote) { color: #cfc4b2; }
+.section-banner[data-tone="dark"] .section-banner-source { color: #9c907e; }
+.section-banner-lead { color: inherit; font-weight: inherit; }
+/* Each world's colour. Creative is plum (palette.json's plum, and pink at night); on a page whose main is the creative
+   world's, olive (the site's accent: links, the page you are on, tags) is plum for the whole page. */
+:root { --world-science: #6f8200; --world-photography: #b7791f; --world-creative: #954f72; }
+html.dark { --world-science: #b0bf59; --world-photography: #e3a94f; --world-creative: #d693c4; }
+body:has(main[data-world="creative"]) { --color-olive: var(--world-creative); --color-signal: var(--world-creative); }
+/* The worlds in the top bar and the footer: the world you are in is in its colour; pointing at another takes it in that
+   world's colour, underlined. */
+:is(.site-nav, .footer-worlds) a[data-world] { transition: color 0.2s ease; }
+:is(.site-nav, .footer-worlds) a[data-world="science"]:is([aria-current="page"], :hover, :focus-visible) { color: var(--world-science); }
+:is(.site-nav, .footer-worlds) a[data-world="photography"]:is([aria-current="page"], :hover, :focus-visible) { color: var(--world-photography); }
+:is(.site-nav, .footer-worlds) a[data-world="creative"]:is([aria-current="page"], :hover, :focus-visible) { color: var(--world-creative); }
+:is(.site-nav, .footer-worlds) a[data-world]:not([aria-current="page"]):is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+:is(.site-nav, .footer-worlds) a[data-world][aria-current="page"] { text-decoration: none; }
+/* The home page's quote under the plaques (homeQuote). */
+.home-quote { margin: 0.5rem auto 0; max-width: 34rem; text-align: center; }
+.home-quote blockquote { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; line-height: 1.6; color: var(--site-text-secondary); text-wrap: balance; }
+.home-quote blockquote b { font-weight: 500; color: var(--site-text-primary); }
+.home-quote--wide { max-width: none; margin-top: 1.5rem; }
+.home-quote figcaption { margin-top: 0.5rem; font-family: var(--font-serif); font-style: italic; font-size: 0.75rem; color: var(--site-text-auxiliary); }

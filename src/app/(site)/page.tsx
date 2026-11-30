@@ -5,6 +5,7 @@ import { photoPath, photographyUnderConstruction } from "@/data/photography";
 import { researchFocus } from "@/data/science";
 import { ConstructionPlaque } from "@/components/site/construction-plaque";
 import { chosenPhotos, isUpright, portfolioPhotos } from "@/lib/photography";
+import { homeQuote } from "@/lib/voice-trial";
 
 export const metadata: Metadata = {
   title: "aaron wright | cognitive scientist, photographer, artist",
@@ -51,6 +52,31 @@ function DialogueArt() {
   );
 }
 
+// Where "scope for imagination" comes from (Anne of Green Gables). Where it sits is on trial: homeQuote in
+// src/lib/voice-trial.ts.
+const wholeQuote = (
+  <>
+    Well, that is one of the things to find out sometime. Isn&apos;t it splendid to think of all the things there are to
+    find out about? It just makes me feel glad to be alive - it&apos;s such an interesting world. It wouldn&apos;t be half
+    so interesting if we know all about everything, would it?
+  </>
+);
+const lastLine = <>There&apos;d be no <b>scope for imagination</b> then, would there?</>;
+
+// The quote in a sand band, the footer's colour: under the site bar ("banner") or just above the footer ("footer").
+function QuoteBand() {
+  return (
+    <section aria-label="Anne of Green Gables" className="site-section-bar">
+      <figure className="site-wrap m-0 grid justify-items-center gap-1 py-3 text-center">
+        <blockquote className="m-0 max-w-[60rem] font-serif text-sm italic leading-normal text-stone-600 [text-wrap:balance] dark:text-stone-400">
+          {wholeQuote} There&apos;d be no <b className="font-medium text-stone-800 dark:text-stone-200">scope for imagination</b> then, would there?
+        </blockquote>
+        <figcaption className="font-serif text-xs italic text-stone-500">- Anne of Green Gables, L. M. Montgomery</figcaption>
+      </figure>
+    </section>
+  );
+}
+
 // The front door: three tall plaques in the middle of the page, each with a faint peek of its art. Pointing at one
 // lifts and widens it, shows its art, and shows its tagline (all in CSS, .front-door in globals.css).
 export default function FrontDoorPage() {
@@ -58,17 +84,7 @@ export default function FrontDoorPage() {
   const photo = chosenPhotos.plaque ?? portfolioPhotos.find((item) => !isUpright(item)) ?? portfolioPhotos[0];
   return (
     <>
-      {/* Under the site bar, in the footer's warm white: where "scope for imagination" comes from. */}
-      <section aria-label="Anne of Green Gables" className="site-section-bar">
-        <figure className="site-wrap m-0 grid justify-items-center gap-2 py-5 text-center">
-          <blockquote className="m-0 max-w-[60rem] font-serif text-sm italic leading-relaxed text-stone-600 [text-wrap:balance] dark:text-stone-400">
-            Well, that is one of the things to find out sometime. Isn&apos;t it splendid to think of all the things there are to
-            find out about? It just makes me feel glad to be alive - it&apos;s such an interesting world. It wouldn&apos;t be half
-            so interesting if we know all about everything, would it? There&apos;d be no <b className="font-medium text-stone-800 dark:text-stone-200">scope for imagination</b> then, would there?
-          </blockquote>
-          <figcaption className="font-serif text-xs italic text-stone-500">- Anne of Green Gables, L. M. Montgomery</figcaption>
-        </figure>
-      </section>
+      {homeQuote === "banner" && <QuoteBand />}
     <main className="front-door flex-1">
       <div className="front-door-stage">
         <nav aria-label="Sections" className="front-door-plaques">
@@ -93,8 +109,15 @@ export default function FrontDoorPage() {
         <div className="front-door-taglines" aria-hidden="true">
           {rooms.map(({ room, tagline }) => <span key={room} data-tagline={room}>{tagline}</span>)}
         </div>
+        {(homeQuote === "below" || homeQuote === "wide") && (
+          <figure className={homeQuote === "wide" ? "home-quote home-quote--wide" : "home-quote"}>
+            <blockquote>{wholeQuote} {lastLine}</blockquote>
+            <figcaption>- Anne of Green Gables, L. M. Montgomery</figcaption>
+          </figure>
+        )}
       </div>
     </main>
+      {homeQuote === "footer" && <QuoteBand />}
     </>
   );
 }

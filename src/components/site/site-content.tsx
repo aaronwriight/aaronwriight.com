@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NavigationList } from "@/components/site/navigation-list";
-import { SectionBar } from "@/components/site/site-bars";
+import { SectionBar, WithSideMenu } from "@/components/site/site-bars";
 import { siteLinks, sectionLinks, type NavigationItem } from "@/data/navigation";
 import { readingMeasureTrial, typeScaleTrial } from "@/lib/voice-trial";
 
@@ -111,8 +111,8 @@ export function SectionMenu({
   );
 }
 
-// Trial: the creative family's page titles and section headings in Frame it Wright's smoother italic, science keeping its
-// upright, spaced ones. Empty the set to end the trial.
+// Trial: the creative family's page titles and section headings in the upright serif, unspaced and a little larger
+// (no longer italic, Aaron's call, November 2026), science keeping its spaced mono ones. Empty the set to end the trial.
 const smoothHeaderSections = new Set(["creative", "scope for imagination", "venture", "literature"]);
 
 export function SectionPageShell({
@@ -141,16 +141,20 @@ export function SectionPageShell({
   const near = parents.find(([, href]) => !(inCreative && href === "/creative/projects"));
   const trail: [string, string] | undefined = near ? [near[0], near[1]] : undefined;
   return (
-    <main className="flex-1">
+    <>
       {/* A section with a home of its own (contact) keeps the bar for its breadcrumb even with no pages to list. */}
       {(links.length > 0 || sectionHomes[section]) && <SectionBar section={section} href={sectionHomes[section] ?? links[0].href} links={links} parent={parent} trail={trail} current={title} />}
+      <main className="flex-1" data-world={smoothHeaderSections.has(section) ? "creative" : undefined}>
       <div className="site-wrap py-11">
+        <WithSideMenu section={section} home={sectionHomes[section]} links={links} back={parentLinks}>
         <article className={smoothHeaderSections.has(section) ? `${articleClass} headers-smooth` : articleClass}>
           {showTitle && <PageHeader title={title} subtitle={subtitle} />}
           <div className={showTitle ? "page-body mt-8 space-y-5" : "page-body space-y-5"}>{children}</div>
         </article>
+        </WithSideMenu>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
 

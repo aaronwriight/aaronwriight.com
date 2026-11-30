@@ -23,7 +23,8 @@ import type { NortheastPeak, NortheastRangeArea } from "@/lib/venture-trails";
 
 const mapWidth = 960;
 const mapHeight = 600;
-const markerGreen = "#859900";
+// Visited places in creative's plum (--venture-marker in globals.css), lighter at night.
+const markerGreen = "var(--venture-marker)";
 const northeastStateIds = new Set(["23", "33", "36", "50"]);
 const hillshadeServiceUrl = "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer";
 const minimumTerrainTileZoom = 7;

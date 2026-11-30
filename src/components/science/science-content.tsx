@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SectionBar } from "@/components/site/site-bars";
+import { SectionBar, WithSideMenu } from "@/components/site/site-bars";
 import { PageHeader, articleClass } from "@/components/site/site-content";
 import { smoothMenusTrial } from "@/lib/voice-trial";
 
@@ -19,16 +19,20 @@ export function ScienceShell({
   // Breadcrumbs, as in the creative bars: a project's page reads "cognitive science / projects".
   const near = (parentLinks ?? []).find(([, href]) => href !== "/");
   return (
-    <main className="flex-1">
+    <>
       <SectionBar section="cognitive science" href="/cognitive-science" links={scienceLinks} trail={near ? [near[0], near[1]] : undefined} current={title} />
+      <main className="flex-1">
       <div className="site-wrap py-11">
-        {/* Trial (with the menus, smoothMenusTrial): science's headings and labels in the mono. */}
-        <article className={smoothMenusTrial ? `${articleClass} headers-mono` : articleClass}>
+        {/* Science's titles and headings in creative's upright serif (the mono retired, November 2026). */}
+        <WithSideMenu section="cognitive science" home="/cognitive-science" links={scienceLinks} back={parentLinks}>
+        <article className={smoothMenusTrial ? `${articleClass} headers-smooth` : articleClass}>
           <PageHeader title={title} subtitle={subtitle} />
           <div className="page-body mt-8 space-y-5">{children}</div>
         </article>
+        </WithSideMenu>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SfiPostHeader } from "@/components/site/sfi-post-header";
 import { CreativeShell } from "@/components/site/site-content";
 import { getAllSfiPosts } from "@/lib/sfi-posts";
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // The journal: both journals' entries in one list, newest first, each marked with its journal and linking to its
-// own page. Each journal keeps its own about page and index, linked at the top.
+// own page, with no introduction above it. Each journal keeps its own about page and index (creative › projects).
 export default async function CreativeJournalPage() {
   const [sfi, venture] = await Promise.all([getAllSfiPosts(), getAllVentureEntries()]);
   const entries = [
@@ -22,11 +21,7 @@ export default async function CreativeJournalPage() {
 
   return (
     <CreativeShell title="journal">
-      <p>
-        Two journals, one list: <Link href="/scope-for-imagination">scope for imagination</Link> for photographs, reflections, and
-        life updates, and <Link href="/venture">venture</Link>, a field journal for peaks, parks, and places worth remembering.
-      </p>
-      <div className="not-prose mt-8 border-t border-stone-300 dark:border-stone-700">
+      <div className="not-prose">
         {entries.length === 0 && <p className="py-6 font-serif text-sm italic text-stone-500">No entries yet.</p>}
         {entries.map(({ post, journal, href, key }) => (
           <article key={key} className="grid gap-x-10 gap-y-4 border-b border-stone-300 py-6 dark:border-stone-700 md:grid-cols-[minmax(0,1.1fr)_minmax(13rem,0.9fr)] md:items-end">

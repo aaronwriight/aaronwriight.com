@@ -25,9 +25,10 @@ export default function Guides({ guides }: { guides: SanityGuide[] }) {
     });
 
   return (
-    <main className="relative flex-1">
+    <>
       {/* Stories & guides lives in the creative menu, so it carries the creative bar. */}
       <SectionBar section="creative" href="/creative" links={sectionLinks.creative} />
+    <main className="relative flex-1" data-world="creative">
       <div className="site-wrap py-11">
         <section className="w-full self-start space-y-8 text-left">
           {groupedGuidesByYear.map((year) => {
@@ -77,5 +78,6 @@ export default function Guides({ guides }: { guides: SanityGuide[] }) {
         </span>
       </p>
     </main>
+    </>
   );
 }

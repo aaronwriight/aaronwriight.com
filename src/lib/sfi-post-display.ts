@@ -17,7 +17,7 @@ export function formatSfiMonth(date: string): string {
 
 const tagColors: Record<string, string> = {
   sfi: "#f4a825",
-  venture: "#586e75",
+  venture: "var(--tag-venture)",
 };
 
 export function getSfiTagColor(tag: string): string {

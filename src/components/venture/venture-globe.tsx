@@ -53,7 +53,8 @@ const restingScale = 270;
 const minimumScale = 220;
 const maximumScale = 6000;
 const restingRotation: [number, number, number] = [75, -35, 0];
-const markerGreen = "#859900";
+// Visited places in creative's plum (--venture-marker in globals.css), lighter at night.
+const markerGreen = "var(--venture-marker)";
 const clamp = (value: number, minimum: number, maximum: number) =>
   Math.min(maximum, Math.max(minimum, value));
 

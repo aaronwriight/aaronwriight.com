@@ -13,9 +13,10 @@ const POINTER_INTENT_DISTANCE = 4;
 type PointerIntentListener = (target: Node | null) => void;
 const PointerIntentContext = createContext<Set<PointerIntentListener> | null>(null);
 
-function AnimatedSubmenu({ id, expanded, children }: {
+function AnimatedSubmenu({ id, expanded, instant = false, children }: {
   id: string;
   expanded: boolean;
+  instant?: boolean;
   children: React.ReactNode;
 }) {
   const [retained, setRetained] = useState(false);
@@ -31,7 +32,7 @@ function AnimatedSubmenu({ id, expanded, children }: {
   }, [expanded]);
 
   return (
-    <div id={id} className="navigation-submenu" style={{ "--submenu-duration": `${SUBMENU_DURATION}ms` } as CSSProperties} data-expanded={expanded} aria-hidden={!expanded} inert={!expanded}>
+    <div id={id} className="navigation-submenu" style={{ "--submenu-duration": `${SUBMENU_DURATION}ms` } as CSSProperties} data-expanded={expanded} data-instant={instant || undefined} aria-hidden={!expanded} inert={!expanded}>
       <div className="navigation-submenu-clip min-h-0 overflow-hidden">
         {/* pt-1 leaves room inside the clip for the first link's focus ring; mb-1 keeps the total spacing the same. */}
         <ul className="mb-1 ml-3 border-l border-stone-200 pl-3 pt-1 dark:border-stone-800">
@@ -42,13 +43,20 @@ function AnimatedSubmenu({ id, expanded, children }: {
   );
 }
 
-function NavigationBranch({ item, pathname, active = true, order = 0 }: {
+// Whether this page, or one under it in the menu, is the current one (`current`, a path).
+const holds = (item: NavigationItem, current: string): boolean =>
+  item.href.split("#")[0] === current || (item.children ?? []).some((child) => holds(child, current));
+
+function NavigationBranch({ item, pathname, current, active = true, order = 0 }: {
   item: NavigationItem;
   pathname: string;
+  current?: string;
   active?: boolean;
   order?: number;
 }) {
-  const [mode, setMode] = useState<"closed" | "hover" | "pinned">("closed");
+  // With `current`, the branch that holds the current page starts open.
+  const startOpen = Boolean(current && (item.children ?? []).some((child) => holds(child, current)));
+  const [mode, setMode] = useState<"closed" | "hover" | "pinned">(startOpen ? "pinned" : "closed");
   const expanded = mode !== "closed";
   const submenuId = useId();
   const branch = useRef<HTMLLIElement>(null);
@@ -56,7 +64,7 @@ function NavigationBranch({ item, pathname, active = true, order = 0 }: {
   const toggle = useRef<HTMLButtonElement>(null);
   const openTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const pinned = useRef(false);
+  const pinned = useRef(startOpen);
   const hovered = useRef(false);
   const rowHovered = useRef(false);
   const hoverDismissed = useRef(false);
@@ -160,7 +168,10 @@ function NavigationBranch({ item, pathname, active = true, order = 0 }: {
       >
         <Link
           href={item.href}
-          aria-current={pathname === item.href ? "page" : undefined}
+          // A page is current when you are on it or on one of its sub-pages (cortex lights up projects).
+          aria-current={(current
+            ? item.href.split("#")[0] === current && !(item.children ?? []).some((child) => holds(child, current))
+            : pathname === item.href || (item.children ?? []).some((child) => pathname === child.href.split("#")[0])) ? "page" : undefined}
           target={isPdf ? "_blank" : undefined}
           rel={isPdf ? "noopener noreferrer" : undefined}
           onClick={(event) => {
@@ -194,15 +205,16 @@ function NavigationBranch({ item, pathname, active = true, order = 0 }: {
         )}
       </div>
       {hasChildren && (
-        <AnimatedSubmenu id={submenuId} expanded={expanded}>
-          {item.children!.map((child, index) => <NavigationBranch key={child.href} item={child} pathname={pathname} active={active && expanded} order={index} />)}
+        // A branch open from the start (it holds the page you are on) is simply there, with no opening animation.
+        <AnimatedSubmenu id={submenuId} expanded={expanded} instant={startOpen && mode === "pinned"}>
+          {item.children!.map((child, index) => <NavigationBranch key={child.href} item={child} pathname={pathname} current={current} active={active && expanded} order={index} />)}
         </AnimatedSubmenu>
       )}
     </li>
   );
 }
 
-function NavigationTree({ items, pathname }: { items: NavigationItem[]; pathname: string }) {
+function NavigationTree({ items, pathname, current }: { items: NavigationItem[]; pathname: string; current?: string }) {
   const [pointerListeners] = useState(() => new Set<PointerIntentListener>());
 
   useEffect(() => {
@@ -240,13 +252,14 @@ function NavigationTree({ items, pathname }: { items: NavigationItem[]; pathname
   return (
     <PointerIntentContext.Provider value={pointerListeners}>
       <ul className="site-navigation m-0 list-none p-0 text-xs tracking-wider text-stone-500">
-        {items.map((item) => <NavigationBranch key={item.href} item={item} pathname={pathname} />)}
+        {items.map((item) => <NavigationBranch key={item.href} item={item} pathname={pathname} current={current} />)}
       </ul>
     </PointerIntentContext.Provider>
   );
 }
 
-export function NavigationList({ items }: { items: NavigationItem[] }) {
+// `current` (optional) names the menu's page you are on, when that is not simply this address (an entry under it).
+export function NavigationList({ items, current }: { items: NavigationItem[]; current?: string }) {
   const pathname = usePathname();
-  return <NavigationTree key={pathname} items={items} pathname={pathname} />;
+  return <NavigationTree key={pathname} items={items} pathname={pathname} current={current} />;
 }

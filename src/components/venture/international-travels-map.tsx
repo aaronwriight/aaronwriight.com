@@ -40,7 +40,8 @@ const restingScale = 252;
 const minimumScale = 185;
 const maximumScale = 3600;
 const initialRotation: [number, number, number] = [-43, -35, 0];
-const markerGreen = "#859900";
+// Visited places in creative's plum (--venture-marker in globals.css), lighter at night.
+const markerGreen = "var(--venture-marker)";
 const countryIdsBySlug: Readonly<Record<string, string>> = Object.freeze({
   iceland: "352",
   turkiye: "792",

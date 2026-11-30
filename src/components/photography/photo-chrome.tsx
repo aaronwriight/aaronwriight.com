@@ -3,6 +3,7 @@ import { LogoMark } from "@/components/logo/logo";
 import { PhotoNav } from "@/components/photography/photo-nav";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { InstagramIcon } from "@/components/site/footer-links";
+import { FooterWorlds } from "@/components/site/site-bars";
 import { instagramUrl, photoPath } from "@/data/photography";
 import { siteUrl } from "@/lib/site-url";
 
@@ -32,8 +33,8 @@ export function PhotoChrome({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
       <footer className="site-footer">
         <div className="fiw-wrap footer-row py-8 text-stone-500">
-          {/* The same plan as the main site's footer: the name, Instagram and the night switch on the left; the copyright
-              on the right, where the name leads back to aaronwriight.com. */}
+          {/* The same plan as the main site's footer: the name, Instagram and the night switch on the left; the worlds in
+              the middle; the copyright on the right, where the name leads back to aaronwriight.com. */}
           <div className="flex items-center gap-2 leading-none">
             <span className="fiw-mono lowercase">frame it wright photography</span>
             <span aria-hidden="true" className="text-stone-400">•</span>
@@ -43,6 +44,7 @@ export function PhotoChrome({ children }: { children: React.ReactNode }) {
             <span aria-hidden="true" className="text-stone-400">•</span>
             <ThemeToggle />
           </div>
+          <FooterWorlds here="photography" base={siteUrl} />
           <span className="fiw-mono footer-end">© {new Date().getFullYear()} <a href={siteUrl} className="text-stone-500">Aaron Wright</a></span>
         </div>
       </footer>

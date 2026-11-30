@@ -27,7 +27,8 @@ import type {
 
 const mapWidth = 1200;
 const mapHeight = 720;
-const markerGreen = "#859900";
+// Visited places in creative's plum (--venture-marker in globals.css), lighter at night.
+const markerGreen = "var(--venture-marker)";
 const hillshadeServiceUrl = "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer";
 const insetRegions = [
   { id: "alaska", label: "alaska", x: 35, y: 548, width: 320, height: 140 },
