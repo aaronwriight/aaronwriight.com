@@ -5,7 +5,7 @@ const framings = {
   conversation: {
     name: "embodied conversation",
     title: "Embodied Conversation",
-    line: "the cognitive, social, affective, and interoceptive processes underlying human communication",
+    line: "how cognitive, social, affective, and interoceptive processes shape human communication",
   },
   communication: {
     name: "embodied communication",
@@ -24,18 +24,29 @@ export const centralQuestion =
 export const researchTrails = [
   {
     title: "Social inference",
+    // Its placard (the research overview's tabs): which way influence runs, from the self's point of view, and a gloss.
+    // Wording from the embodied-placards handoff; ask Aaron before changing it.
+    placard: "inference",
+    relation: ["Self", "←", "Other"],
+    gloss: "Understanding and intuiting others",
     question:
-      "How do people infer a conversational partner’s internal states from what they say and how they say it, and do their own internal states bias those inferences?",
+      "How do we infer others’ internal and physiological states, and how do our own shape these inferences?",
   },
   {
     title: "Interoceptive regulation",
+    placard: "regulation",
+    relation: ["Self", "↻", "Self"],
+    gloss: "Understanding and regulating oneself",
     question:
-      "How do people infer and regulate their own internal states during conversation, and does this regulation process change how they perceive and engage in conversation?",
+      "How do we regulate our internal and physiological states, and how does this shape how we perceive and engage in conversation?",
   },
   {
     title: "Interpersonal coordination",
+    placard: "coordination",
+    relation: ["Self", "↔", "Other"],
+    gloss: "Aligning with others",
     question:
-      "How do interlocutors’ internal states become coupled through conversation, and what does that coupling do for the conversation and connection?",
+      "How do speakers align their internal and physiological states and behavior to facilitate conversation?",
   },
 ] as const;
 

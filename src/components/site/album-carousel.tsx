@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { carouselDriftSpeed } from "@/lib/carousel";
 
 const albums = [
   { title: "Fighter Dog", artist: "Nikki Falk", href: "https://open.spotify.com/album/57pXQxr9mmsmf6sohGsyp0", artwork: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f448599a110b0928cf32efec" },
@@ -65,7 +66,7 @@ export function AlbumCarousel() {
       if (!pausedRef.current) {
         // Accumulate fractional pixels separately so WebKit cannot round each
         // individual frame back to zero before the carousel visibly advances.
-        positionRef.current = normalizePosition(positionRef.current + elapsed * 0.04);
+        positionRef.current = normalizePosition(positionRef.current + elapsed * carouselDriftSpeed);
         track.scrollLeft = positionRef.current;
       }
 

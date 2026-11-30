@@ -2,11 +2,12 @@ import Link from "next/link";
 import { NavigationList } from "@/components/site/navigation-list";
 import { SectionBar } from "@/components/site/site-bars";
 import { siteLinks, sectionLinks, type NavigationItem } from "@/data/navigation";
+import { readingMeasureTrial, typeScaleTrial } from "@/lib/voice-trial";
 
 
 // The article column, the full width between the bars' edges (the main site's frame, --site-max, narrower than Frame it
 // Wright's). Journal and venture posts keep a reading width on their own panels.
-export const articleClass = "prose prose-stone mx-auto min-w-0 w-full max-w-none text-left text-sm dark:prose-invert prose-headings:font-serif prose-headings:lowercase prose-a:text-olive prose-h2:text-sm prose-h2:font-medium prose-h2:tracking-normal prose-h2:normal-case";
+export const articleClass = `prose prose-stone mx-auto min-w-0 w-full max-w-none text-left ${typeScaleTrial ? "type-scale" : "text-sm"}${readingMeasureTrial ? " measure" : ""} dark:prose-invert prose-headings:font-serif prose-headings:lowercase prose-a:text-olive prose-h2:text-sm prose-h2:font-medium prose-h2:tracking-normal prose-h2:normal-case`;
 
 // Where each section's name in its bar leads.
 export const sectionHomes: Record<string, string> = {

@@ -77,6 +77,9 @@ html.dark {
 
 :root {
   --venture-map-surface: #ffffff;
+  /* The cream the northeast and parks maps show around their land, where their terrain shading tints the white. The
+     travels globe has no shading outside the sphere, so its frame takes this to match them. */
+  --venture-map-paper: #fffdf8;
   --venture-map-land: #f4f2ec;
   --venture-map-border: #d6d3d1;
   --venture-map-state-border: #d6d3d1;
@@ -277,6 +280,8 @@ a.project-placard:is(:hover, :focus-visible) {
   background: var(--venture-map-surface);
   box-shadow: 0 1px 3px rgb(60 40 20 / 0.18), 0 8px 18px -12px rgb(60 40 20 / 0.3);
 }
+.print-map.venture-map-paper { background: var(--venture-map-paper); }
+html.dark .print-map.venture-map-paper { background: var(--venture-map-surface); }
 html.dark .print-map { box-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 8px 18px -12px rgb(0 0 0 / 0.6); }
 
 /* Placards as prints, like the photographs: a warm white border, softly rounded corners, a little lift off the paper,
@@ -329,7 +334,9 @@ a.project-placard:is(:hover, :focus-visible) .project-placard-highlight {
   :is(.wrap-left, .wrap-right, .entry-wrap).wrap-wide, .entry-body figure.wrap-wide { width: 50%; }
 }
 .page-body, .entry-body { display: flow-root; }
-:is(.page-body, .entry-body) :is(h2, h3, h4, hr, ul, ol, blockquote, .entry-callout) { display: flow-root; }
+/* Lists that lay themselves out (a row of tags, a grid, the timeline) keep their own display. The exception adds no
+   weight (:where), so it never outranks a component's own rule. */
+:is(.page-body, .entry-body) :is(h2, h3, h4, hr, ul, ol, blockquote, .entry-callout):where(:not(.flex, .grid, .inline-flex, .timeline-track)) { display: flow-root; }
 .project-figure, .entry-body figure:not(.wrap-left, .wrap-right), .entry-body .entry-centered { clear: both; }
 .prose .entry-wrap > :first-child, .prose .entry-wrap figure, .prose .entry-wrap img { margin-top: 0; }
 .prose .entry-wrap > :last-child { margin-bottom: 0; }
@@ -349,32 +356,17 @@ a.project-placard:is(:hover, :focus-visible) .project-placard-highlight {
   margin-bottom: 0;
 }
 
-.album-carousel-track {
-  scrollbar-color: transparent transparent;
-  scrollbar-width: thin;
-}
-
-.album-carousel-track::-webkit-scrollbar {
-  height: 5px;
-}
-
-.album-carousel-track::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.album-carousel-track::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 9999px;
-}
-
-.album-carousel-track:hover,
-.album-carousel-track:focus-within {
-  scrollbar-color: #a8a29e transparent;
-}
-
-.album-carousel-track:hover::-webkit-scrollbar-thumb,
-.album-carousel-track:focus-within::-webkit-scrollbar-thumb {
-  background: #a8a29e;
+/* The albums' and the timeline's scrollbars: hidden until the pointer is over the row, then a hairline (3px, faint,
+   rounded) with no track. Chrome and Safari draw it from the ::-webkit-scrollbar parts; Firefox, which has no such
+   parts, gets its thinnest bar in the same faint colour. */
+:is(.album-carousel-track, .timeline-track)::-webkit-scrollbar { height: 3px; }
+:is(.album-carousel-track, .timeline-track)::-webkit-scrollbar-track { background: transparent; }
+:is(.album-carousel-track, .timeline-track)::-webkit-scrollbar-thumb { background: transparent; border-radius: 9999px; }
+:is(.album-carousel-track, .timeline-track):is(:hover, :focus-within)::-webkit-scrollbar-thumb { background: rgb(168 162 158 / 0.45); }
+html.dark :is(.album-carousel-track, .timeline-track):is(:hover, :focus-within)::-webkit-scrollbar-thumb { background: rgb(120 113 108 / 0.55); }
+@supports not selector(::-webkit-scrollbar) {
+  :is(.album-carousel-track, .timeline-track) { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  :is(.album-carousel-track, .timeline-track):is(:hover, :focus-within) { scrollbar-color: rgb(168 162 158 / 0.45) transparent; }
 }
 
 /* Empty photographic frames use the same paper, rules, and olive as placards. */
@@ -760,16 +752,17 @@ html.dark .site-section-bar, html.dark .site-footer { border-color: var(--color-
 /* Trial (smoothHeaderSections in src/components/site/site-content.tsx): the creative family's page titles and section
    headings in Frame it Wright's italic, unspaced and a little larger, while science keeps the upright, spaced ones. */
 .headers-smooth .page-title { font-style: italic; font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.005em; }
-/* Trial (smoothMenusTrial in src/components/site/site-bars.tsx): the creative world's and Frame it Wright's menu links in
-   the serif italic, a size up to match the mono's presence; their drop-downs keep their own size. */
-.site-nav--smooth > ul > li > a, .fiw-nav--smooth a { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; letter-spacing: 0.01em; }
+/* Trial (smoothMenusTrial in src/components/site/site-bars.tsx): the home page's and the creative world's menu links in
+   the upright serif, Frame it Wright's in the serif italic, a size up to match the mono's presence; their drop-downs
+   keep their own size. */
+.site-nav--smooth > ul > li > a, .fiw-nav--smooth a { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.01em; }
+.fiw-nav--smooth a { font-style: italic; }
 /* The section bar's breadcrumbs follow its menu: in the creative world the small crumbs join the italic serif; elsewhere
    (science, contact) the whole trail is mono, the page you are on in the primary ink, the crumbs before it grey. */
 .site-section-bar[data-voice="smooth"] .site-section-name :is(.site-crumb, .site-crumb-rule) { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; letter-spacing: 0.01em; }
 .site-section-bar[data-voice="mono"] .site-section-name { font-family: var(--font-mono); font-style: normal; font-size: 0.8rem; letter-spacing: 0.1em; gap: 0.6rem; }
 .site-section-bar[data-voice="mono"] .site-section-name :is(.site-crumb, .site-crumb-rule) { font-size: 0.8rem; }
 /* Drop-downs follow their menu. */
-.site-nav--smooth .site-nav-drop a { font-style: italic; }
 .site-nav--mono .site-nav-drop a { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; padding-block: 0.45rem; }
 /* Science's headings and labels in the mono: the page title, section headings and the research overview's labels (the
    central question's, each trail's). The program's name and the questions stay in the serif italic. */
@@ -831,7 +824,7 @@ html.dark .site-nav-drop { box-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 12px 24px -
 .page-title { font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.14em; }
 .section-heading,
 article.prose h2:not(:where(.not-prose, .not-prose *)) {
-  margin: 2.75rem 0 1.1rem;
+  margin: 3.75rem 0 1.1rem;
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--color-stone-300);
   font-family: var(--font-serif);
@@ -855,6 +848,10 @@ html.dark :is(.section-heading, .subsection-heading, article.prose h2:not(:where
   color: var(--site-text-secondary);
 }
 
+/* Whatever opens a page's text (a paragraph, a section heading, a wrapper around either) starts the same distance under
+   the page title, the page body's own top margin, with nothing added: a paragraph's top margin would otherwise leave
+   a blank line there that a page opening with a heading doesn't have. */
+:is(.page-body > :first-child, .page-body > :first-child > :first-child, .page-body > :first-child > :first-child > :first-child) { margin-top: 0; }
 /* A section heading that opens a page's text starts right under the page title. */
 :is(.page-body > h2:first-child, .page-body > :first-child > h2:first-child, .page-body > :first-child > :first-child > h2:first-child, .page-body > :first-child > :first-child > :first-child > h2:first-child) {
   margin-top: 0;
@@ -890,3 +887,150 @@ html.dark .reading-panel { border-color: var(--color-stone-700); }
 /* Project figures (src/components/science/project-figure.tsx) keep their white ground at night, dimmed a little so a
    bright figure does not glare off the dark page. */
 html.dark .project-figure .print > div { filter: brightness(0.88); }
+
+/* Embodied conversation placards (handoff: embodied-placards.html, Nov 2026). One per research trail, used as the tabs
+   of the research overview (src/components/science/research-trail-tabs.tsx). Warm-stone surface, a 1px border in the
+   trail's hue all the way round, 2px corners; no drop shadows or gradients. Each trail's hue is a one-line edit
+   below; its icon takes a darker shade in light mode and a lighter one at night, to stay above 3:1. Text and serif map
+   onto the site's own tokens. The chosen placard's border takes its hue. */
+.placard {
+  --pl-surface: #fafaf9; --pl-border: #d6d3d1; --pl-text: var(--site-text-primary); --pl-muted: #57534e;
+  --pl-ink: var(--ink-l);
+  --pl-sans: Arial, "Helvetica Neue", "DejaVu Sans", "Apple Symbols", "Segoe UI Symbol", sans-serif;
+  display: block; width: 100%; margin: 0; padding: 1.25rem 1.25rem 1.35rem; text-align: center;
+  background: var(--pl-surface); color: var(--pl-text);
+  border: 1px solid color-mix(in srgb, var(--hue) 45%, var(--pl-border)); border-radius: 2px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  font-family: var(--pl-sans); cursor: pointer;
+}
+html.dark .placard { --pl-surface: #1c1917; --pl-border: #57534e; --pl-muted: #a8a29e; --pl-ink: var(--ink-d); }
+.placard--inference    { --hue: #5b8fa8; --ink-l: #42606e; --ink-d: #89aebf; }
+.placard--regulation   { --hue: #859901; --ink-l: #5b660a; --ink-d: #a7b54a; }
+.placard--coordination { --hue: #f4a825; --ink-l: #93681f; --ink-d: #f4bf63; }
+/* The hue runs all the way round: soft on each placard, full on the one pointed at, and full and doubled (a 2px line,
+   drawn inside so nothing shifts) on the chosen one. */
+.placard:hover { border-color: var(--hue); }
+.placard[aria-selected="true"] { border-color: var(--hue); box-shadow: inset 0 0 0 1px var(--hue); }
+.placard:focus-visible { outline: 2px solid var(--hue); outline-offset: 3px; }
+.placard svg { display: block; margin-inline: auto; width: 2.5rem; height: 2.5rem; color: var(--pl-ink); fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.placard--coordination svg { width: 3.75rem; }
+.placard .placard-name { display: block; margin: 0.9rem 0 0.3rem; font: 400 1.35rem/1.25 var(--font-serif); color: var(--pl-text); }
+.placard .placard-rel { display: block; margin: 0; font-size: 1.1rem; letter-spacing: 0.02em; color: var(--pl-muted); }
+.placard .placard-rel b { font-weight: 400; font-size: 1.3em; line-height: 1; vertical-align: -0.06em; }
+.placard .placard-rule { display: block; margin: 1rem 0 0.85rem; border-top: 1px solid var(--pl-border); }
+.placard .placard-gloss { display: block; margin: 0; font-size: 0.95rem; line-height: 1.6; }
+.placards { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+/* The central question, centred above the placards as their heading: a small label between rules, then the question,
+   its verbs (infer, regulate, coordinate) underlined in the hue of the trail each names. */
+.research-central { margin: 2.75rem 0 1.75rem; text-align: center; }
+/* A label set into a rule (the line runs out from both sides of it), and the plain rule that closes the block: the
+   central question sits between them, and each trail's question between the same two, in its placard's hue. */
+.rule-label { --rule-color: #d6d3d1; display: flex; align-items: center; gap: 1rem; margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--site-text-secondary); }
+.rule-label::before, .rule-label::after { content: ""; flex: 1; border-top: 1px solid var(--rule-color); }
+.research-rule { --rule-color: #d6d3d1; display: block; margin-top: 1.1rem; border-top: 1px solid var(--rule-color); }
+html.dark :is(.rule-label, .research-rule) { --rule-color: #57534e; }
+.rule-label--hue { color: var(--ink-l); }
+:is(.rule-label--hue, .research-rule--hue), html.dark :is(.rule-label--hue, .research-rule--hue) { --rule-color: var(--hue); }
+html.dark .rule-label--hue { color: var(--ink-d); }
+.research-panel-question { max-width: 46rem; margin: 0 auto; text-align: center; font-style: italic; font-weight: 500; font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.35; text-wrap: balance; color: var(--site-text-primary); }
+.research-central-question { max-width: 46rem; margin: 0 auto; font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 2.1vw, 1.65rem); line-height: 1.3; text-wrap: balance; color: var(--site-text-primary); }
+.research-verb { text-decoration: underline; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* The chosen trail's question and paragraph, under the placards. */
+.research-panel { margin-top: 2rem; }
+.research-panel > .research-rule { margin-bottom: 1.25rem; }
+.research-panel > :last-child { margin-bottom: 0; }
+/* Side by side, they move like the front door's plaques: the one pointed at widens (no lift, no shadow) and its icon
+   comes up from faint to full. While nothing is pointed at, the chosen one stays wide. Names and glosses keep to one
+   line so a placard's height never changes as it narrows; below 64rem there isn't room for that, so they share the
+   row evenly (and stack below 40rem). */
+.placard svg { opacity: 0.55; transition: opacity 0.4s ease; }
+.placard:is(:hover, :focus-visible, [aria-selected="true"]) svg { opacity: 1; }
+@media (min-width: 40rem) { .placards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 64rem) {
+  .placards { display: flex; }
+  .placard { flex: 1 1 0; min-width: 0; transition: flex-grow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease; }
+  .placard :is(.placard-name, .placard-gloss) { white-space: nowrap; }
+  .placards:not(:has(.placard:is(:hover, :focus-visible))) .placard[aria-selected="true"],
+  .placard:is(:hover, :focus-visible) { flex-grow: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) { .placard, .placard svg { transition: none; } }
+
+/* The science about page's timeline: the dates in the science mono down the left, on the first line of their entry
+   ("present" in olive), and entries that ran alongside the one above set in by a step, behind a thin rule. */
+:is(.page-body, .entry-body) ul.timeline, ul.timeline { display: grid; gap: 1.4rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.timeline-entry { display: grid; gap: 0.25rem 1.5rem; align-items: baseline; }
+@media (min-width: 640px) { .timeline-entry { grid-template-columns: 7.5rem minmax(0, 1fr); } }
+.timeline-date { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; white-space: nowrap; color: var(--site-text-secondary); font-variant-numeric: tabular-nums; }
+.timeline-date--now { color: var(--color-olive); }
+/* An entry alongside the one above stays close to it, so the two read as a pair. */
+.timeline-entry--side { margin-top: -0.6rem; }
+.timeline-entry a { color: var(--color-olive); }
+
+/* Trial (typeScaleTrial in src/lib/voice-trial.ts): one scale of text sizes for the main site's pages.
+   text 17px (Cormorant sets small) · science page title 1.45rem mono · science section heading 1rem mono · labels 0.8rem
+   The creative family's italic page titles (up to 2.6rem) and section headings (1.55rem) keep their sizes. */
+article.prose.type-scale { font-size: 1.0625rem; line-height: 1.7; }
+article.prose.type-scale.headers-mono .page-title { font-size: 1.45rem; letter-spacing: 0.1em; }
+article.prose.type-scale.headers-mono h2:not(:where(.not-prose, .not-prose *)), .type-scale.headers-mono .section-heading { font-size: 1rem; letter-spacing: 0.11em; margin-top: 3.75rem; }
+.type-scale.headers-mono .research-label { font-size: 0.8rem; }
+/* The page header's line under the title, a little larger to sit with the bigger text. */
+.type-scale header p.text-sm { font-size: 0.95rem; }
+
+/* Trial (readingMeasureTrial in src/lib/voice-trial.ts): running text stops at a reading width, left-aligned under the
+   page title; headings (their rules still cross the page) and wide pieces keep the full width. Pages with a floated
+   picture keep full-width text so it still wraps against the picture. */
+article.prose.measure { --measure: 40rem; }
+article.prose.measure .page-body:not(:has(.wrap-left, .wrap-right)) :is(p, ul, ol, blockquote, dl, h3, h4):not(:where(.not-prose, .not-prose *)) { max-width: var(--measure); }
+/* In the research overview everything hangs on the page's centre (the programme, the central question, the trail's
+   question), so its paragraphs sit in a centred column too. */
+article.prose.measure :is(#research-overview, .research-panel) > p { margin-inline: auto; }
+
+/* The science about page's timeline, sideways (src/components/science/timeline-slider.tsx): a line along the top with a
+   dot for each moment, and under it a box per moment, its date in the mono and its text, with work that ran alongside
+   under a thin rule. Boxes cut off by the edges fade, as do the edges. */
+.timeline-slider { position: relative; margin-top: 1.25rem; }
+.timeline-controls { display: flex; justify-content: flex-end; gap: 0.4rem; margin-bottom: 0.75rem; }
+.timeline-controls button {
+  display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  border: 1px solid #d6d3d1; border-radius: 2px; background: transparent; color: var(--site-text-primary); cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.timeline-controls button:hover:not(:disabled) { border-color: var(--site-text-secondary); }
+.timeline-controls button:disabled { opacity: 0.3; cursor: default; }
+.timeline-controls button:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 2px; }
+.timeline-controls svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+html.dark .timeline-controls button { border-color: #57534e; }
+.timeline-track {
+  --tl-gap: 1.25rem; --tl-line: #d6d3d1; --tl-box: rgb(250 250 249 / 0.78); --tl-box-border: rgb(214 211 209 / 0.75);
+  display: flex; gap: var(--tl-gap); margin: 0; padding: 0 2px 0.75rem 0; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+}
+.timeline-track:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 4px; }
+html.dark .timeline-track { --tl-line: #57534e; --tl-box: rgb(28 25 23 / 0.78); --tl-box-border: rgb(87 83 78 / 0.8); }
+/* The edges fade where the row runs on. */
+.timeline-slider[data-ready] .timeline-track { -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
+.timeline-slider[data-ready][data-start] .timeline-track { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
+.timeline-slider[data-ready][data-end] .timeline-track { -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem); mask-image: linear-gradient(to right, transparent, #000 3rem); }
+.timeline-slider[data-ready][data-start][data-end] .timeline-track { -webkit-mask-image: none; mask-image: none; }
+.timeline-moment { position: relative; display: flex; flex-direction: column; flex: 0 0 min(20rem, 84%); padding-top: 1.6rem; transition: opacity 0.35s ease; }
+/* The line runs from each dot across to the next one. */
+.timeline-moment::before { content: ""; position: absolute; top: 0.4rem; left: 0; right: calc(-1 * var(--tl-gap)); border-top: 1px solid var(--tl-line); }
+.timeline-moment:last-child::before { right: 0; border-top-style: dashed; }
+.timeline-dot { position: absolute; top: calc(0.4rem - 0.3rem); left: 1.1rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-paper-tint, #fff); border: 1px solid var(--site-text-secondary); }
+.timeline-moment--now .timeline-dot { background: var(--color-olive); border-color: var(--color-olive); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-olive) 22%, transparent); }
+/* Each box is as tall as its own text. */
+.timeline-box { padding: 1.1rem 1.1rem 1.25rem; background: var(--tl-box); border: 1px solid var(--tl-box-border); border-radius: 2px; }
+.timeline-stamp { margin: 0 0 0.6rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: lowercase; color: var(--site-text-secondary); font-variant-numeric: tabular-nums; }
+.timeline-moment--now .timeline-box > .timeline-stamp { color: var(--color-olive); }
+.timeline-text { font-size: 1rem; line-height: 1.6; color: var(--site-text-primary); text-wrap: pretty; }
+.timeline-text a { color: var(--color-olive); }
+.timeline-alongside { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--tl-box-border); }
+.timeline-alongside .timeline-text { font-size: 0.95rem; color: var(--site-text-secondary); }
+/* Work that ran alongside, as a box of its own (alongsideApart): narrower, its dot smaller, its box and text quieter. */
+.timeline-moment--side { flex-basis: min(15rem, 70%); }
+.timeline-moment--side .timeline-dot { top: calc(0.4rem - 0.2rem); left: 1.2rem; width: 0.4rem; height: 0.4rem; background: var(--tl-line); border-color: var(--tl-line); }
+.timeline-moment--side .timeline-box { background: transparent; border-style: dashed; }
+.timeline-moment--side .timeline-text { font-size: 0.95rem; color: var(--site-text-secondary); }
+/* Boxes the edges cut off fade back. */
+.timeline-slider[data-ready] .timeline-moment:not(.is-shown) { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) { .timeline-moment { transition: none; } }

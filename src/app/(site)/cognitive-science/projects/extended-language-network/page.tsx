@@ -15,11 +15,11 @@ export default function ExtendedLanguageNetworkProjectPage() {
       subtitle="language-selective brain areas whose contributions to language remain to be discovered."
     >
       <ProjectFigure
-        src="/images/projects/extended-language-network/overview.png"
+        src="/images/projects/extended-language-network/placard.png"
         alt="A cortical surface illustration with language-responsive regions shaded in warm tones."
         caption="The canonical language network, shown on the Glasser multimodal parcellation."
-        width={1800}
-        height={1293}
+        width={2700}
+        height={2100}
         wrap="left"
       />
       <p>

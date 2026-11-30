@@ -19,14 +19,26 @@ const groups = [
         title: "scope for imagination",
         subtitle: "photographs, reflections, life updates, and the occasional rant",
         href: "/scope-for-imagination",
+        // The site's mark stands in until the journal has a mark of its own, set on white with room around it.
+        photo: {
+          src: "/images/projects/scope-for-imagination/placard.png",
+          alt: "The site's mark: a cup of coffee seen from above, its surface a contour map that folds like a brain, framed by a viewfinder.",
+          width: 1044,
+          height: 957,
+        },
       },
       {
         category: "travel",
         title: "venture",
         subtitle: "a field journal for peaks, parks, and places worth remembering",
         href: "/venture",
-        image: "/images/projects/venture-atlas.png",
-        alt: "A still of the Venture atlas globe, with visited countries highlighted in green.",
+        // The globe is drawn on its own white ground, with a wider white margin than the still has, so the print does not crowd it.
+        photo: {
+          src: "/images/projects/venture/placard.png",
+          alt: "A still of the Venture atlas globe, with visited countries highlighted in green.",
+          width: 1251,
+          height: 1251,
+        },
       },
     ],
   },
@@ -39,8 +51,13 @@ const groups = [
         category: "literature",
         title: "sand dollar hunting",
         subtitle: "coming soon",
-        image: "/sand_dollar_cutout.png",
-        alt: "The sand dollar logo.",
+        // The drawing on white, cropped square around the sand dollar with room to breathe.
+        photo: {
+          src: "/images/projects/sand-dollar-hunting/placard.png",
+          alt: "The sand dollar logo: a pencil drawing of a sand dollar.",
+          width: 707,
+          height: 707,
+        },
       },
     ],
   },

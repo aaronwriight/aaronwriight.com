@@ -58,17 +58,15 @@ export default function ContactPage() {
           <h2 id="science-contact" className="font-serif text-[1.4rem] font-normal lowercase leading-tight text-stone-900 dark:text-stone-100">science</h2>
 
           <div className="mt-5 space-y-2">
-            <p className="font-serif text-sm text-stone-900 dark:text-stone-100">
-              Lab Manager @ Brown Cognitive &amp; Psychological Sciences {"{PEAC lab}"} 🧠
-            </p>
+            <p className="font-serif text-sm text-stone-900 dark:text-stone-100">Independent Research Scientist 🧠</p>
+            <p className="font-serif text-xs text-stone-500">formerly @ MIT (EvLab) and Brown (PEAC Lab)</p>
           </div>
 
           <p className="mt-5 text-xs leading-6 text-stone-500">Research questions, collaborations, mentorship, talks, and academic life.</p>
           <p className="mt-5 font-serif text-sm">
-            <Link href="mailto:aaron_wright@brown.edu" className="text-olive">aaron_wright@brown.edu</Link>
+            <Link href="mailto:aaron.anthonyva@gmail.com" className="break-words text-olive">aaron.anthonyva@gmail.com</Link>
           </p>
           <nav aria-label="Science contact links" className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-xs tracking-wider">
-            <Link href="https://fpetzschner.com/lab/" className="text-olive">PEAC lab</Link>
             <Link href="https://github.com/aaronwriight" className="text-olive">github</Link>
             <Link href="https://scholar.google.com/citations?user=2b1N4FcAAAAJ&hl=en" className="text-olive">google scholar</Link>
             <Link href="https://orcid.org/0009-0003-2532-2866" className="text-olive">orcid</Link>

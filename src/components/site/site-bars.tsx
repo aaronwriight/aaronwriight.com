@@ -18,11 +18,12 @@ const worlds = [
   { label: "contact", href: "/contact", prefixes: ["/contact"] },
 ];
 
-// Trial (src/lib/voice-trial.ts): the creative world's menus in the serif italic, the rest in the mono.
+// Trial (src/lib/voice-trial.ts): the creative world's menus in the serif italic, the rest in the mono. The home page's
+// site menu takes the serif italic too, to match the front door's own serif.
 const creativePrefixes = worlds.find((world) => world.label === "creative")?.prefixes ?? [];
 const isCreative = (pathname: string) => creativePrefixes.some((prefix) => within(pathname, prefix));
 const menuClass = (pathname: string) =>
-  smoothMenusTrial ? (isCreative(pathname) ? "site-nav site-nav--smooth" : "site-nav site-nav--mono") : "site-nav";
+  smoothMenusTrial ? (isCreative(pathname) || pathname === "/" ? "site-nav site-nav--smooth" : "site-nav site-nav--mono") : "site-nav";
 // The section bar's breadcrumbs follow its menu: serif italic in the creative world, mono everywhere else.
 const crumbVoice = (pathname: string) => (smoothMenusTrial ? (isCreative(pathname) ? "smooth" : "mono") : undefined);
 
