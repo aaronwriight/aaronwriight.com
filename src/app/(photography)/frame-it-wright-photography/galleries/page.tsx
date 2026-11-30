@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const steps = [
   { label: "01 · the invitation", text: "When your photographs are ready, an invitation to your private gallery arrives by email from Pic-Time." },
-  { label: "02 · the wait", text: "[Your delivery time] after the session. I'll let you know if anything changes." },
+  { label: "02 · the wait", text: "Usually three to four weeks after the session. I'll let you know if anything changes." },
   { label: "03 · keep them", text: "Download your photographs, share them with the people in them, and order prints right from the gallery." },
 ];
 

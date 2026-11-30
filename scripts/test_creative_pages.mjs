@@ -26,7 +26,7 @@ try {
       [`${PHOTO}/about`, "Hi! I'm Aaron."],
       [`${PHOTO}/portfolio`, "portfolio"],
       [`${PHOTO}/portfolio/couples-engagement`, "couples & engagement"],
-      [`${PHOTO}/portfolio/portraits`, "portraits"],
+      [`${PHOTO}/portfolio/portraits`, "portrait & lifestyle"],
       [`${PHOTO}/galleries`, "galleries"],
       [`${PHOTO}/contact`, "Create with me!"],
       ["/creative/newsletter", "newsletter"],
@@ -88,7 +88,7 @@ try {
       const inquiry = page.getByRole("form", { name: "Prepare a photography inquiry" });
       const draft = inquiry.getByRole("link", { name: "open email draft" });
       const prepare = inquiry.getByRole("button", { name: "prepare an inquiry" });
-      const shoots = ["wedding", "couples & engagement", "family, friends, & lifestyle", "graduation & seniors", "portraits", "events", "something else"];
+      const shoots = ["wedding", "couples & engagement", "family & friends", "graduation & seniors", "portrait & lifestyle", "events", "something else"];
       assert.deepEqual(await inquiry.locator('input[name="shootType"]').evaluateAll(inputs => inputs.map(input => input.value)), shoots);
       let inquiryRequests = 0;
       const trackInquiry = request => { if (request.method() !== "GET") inquiryRequests++; };

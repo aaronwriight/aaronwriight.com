@@ -34,7 +34,11 @@ const areaOrder = (category: string) => {
 // Only explicit publishing writes this portable, public catalog. Drafts and
 // personal originals are never read by the application or a Vercel build.
 // Galleries follow the content-area order, whatever order they were published in.
-export const photographyGalleries = [...(published as PhotographyGallery[])].sort((a, b) => areaOrder(a.category) - areaOrder(b.category));
+// A caption still reading "[your note on ...]" is a prompt the publisher left unanswered: it shows as no caption.
+const unwritten = (caption: string) => /^\[.*\]$/.test(caption.trim());
+export const photographyGalleries = [...(published as PhotographyGallery[])]
+  .sort((a, b) => areaOrder(a.category) - areaOrder(b.category))
+  .map((gallery) => ({ ...gallery, images: gallery.images.map((image) => (unwritten(image.caption) ? { ...image, caption: "" } : image)) }));
 
 // Capture dates (YYYY-MM-DD) from scripts/photo_stamps.py; photographs without one get no stamp.
 const takenOn = stamps as Record<string, string>;

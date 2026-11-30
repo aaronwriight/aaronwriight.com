@@ -6,7 +6,7 @@ import { isWide, sessionCover, sessionPhotos } from "@/lib/photography";
 
 export const metadata: Metadata = {
   title: "portfolio",
-  description: "Weddings, couples & engagement, family, friends, & lifestyle, graduation & seniors, and portraits.",
+  description: "Weddings, couples & engagement, family & friends, graduation & seniors, and portrait & lifestyle.",
   alternates: { canonical: "/portfolio" },
 };
 

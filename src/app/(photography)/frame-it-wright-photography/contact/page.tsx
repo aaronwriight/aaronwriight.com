@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Kudos } from "@/components/photography/kudos";
 import { PrintPhoto } from "@/components/photography/print-photo";
+import { BookATime } from "@/components/photography/book-a-time";
 import { ContactForms } from "@/components/photography/contact-forms";
-import { instagramUrl, kudos, photographyFaq, photoPath, picTimeKudosUrl } from "@/data/photography";
+import { HoneyBookLeadForm } from "@/components/photography/honeybook-lead-form";
+import { bookingOpen, instagramUrl, kudos, leadFormReady, photographyFaq, photoPath, picTimeKudosUrl } from "@/data/photography";
 import { chosenPhotos, isUpright, pickPhotos } from "@/lib/photography";
 
 export const metadata: Metadata = {
@@ -12,7 +14,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-// Contact doubles as booking: the invitation, then the forms (booking a session, or a general question at #general),
+// Contact doubles as booking: the invitation, then "book a time" (HoneyBook's calendars, once their links are set in
+// src/data/photography.ts), then the inquiry: HoneyBook's lead form once it's set, until then the email-draft forms
+// (booking a session, or a general question at #general),
 // photographs from the sessions down the side in two staggered columns (content/photography/home.json), then kudos and
 // the FAQ. ?session=<slug> preselects a session in the booking form.
 export default function PhotographyContactPage() {
@@ -43,12 +47,21 @@ export default function PhotographyContactPage() {
               To help bridge the gap, you can read a little <Link href={photoPath("/about")} className="fiw-link">about me</Link> here! :)
             </p>
           </div>
+          {bookingOpen && (
+            <section id="book" aria-labelledby="book-heading" className="max-w-2xl scroll-mt-8 border border-stone-300 bg-band p-6 sm:p-8 dark:border-stone-700">
+              <h2 id="book-heading" className="fiw-title m-0 mb-3 text-[2rem]">book a time</h2>
+              <p className="m-0 mb-7 text-sm leading-6">
+                Know what you&apos;d like? Pick a session and a time that suits you. Not sure yet? Book a quick phone call, or start a conversation below.
+              </p>
+              <BookATime />
+            </section>
+          )}
           <section id="general" aria-labelledby="inquiry-heading" className="max-w-2xl scroll-mt-8 border border-stone-300 bg-band p-6 sm:p-8 dark:border-stone-700">
             <h2 id="inquiry-heading" className="fiw-title m-0 mb-3 text-[2rem]">start a conversation</h2>
             <p className="m-0 mb-7 text-sm leading-6">
-              Reach out <a href="mailto:frameitwright@gmail.com" className="fiw-link">frameitwright@gmail.com</a> directly, send a message on <a href={instagramUrl} className="fiw-link">Instagram</a>, or prepare a draft below!
+              Reach out <a href="mailto:frameitwright@gmail.com" className="fiw-link">frameitwright@gmail.com</a> directly, send a message on <a href={instagramUrl} className="fiw-link">Instagram</a>, or {leadFormReady ? "tell me about it below!" : "prepare a draft below!"}
             </p>
-            <ContactForms />
+            {leadFormReady ? <HoneyBookLeadForm /> : <ContactForms />}
           </section>
           <p className="m-0 max-w-2xl text-xs leading-6 text-stone-600 dark:text-stone-400">
             Just following along? The <Link href={photoPath("/newsletter")} className="fiw-link">newsletter</Link> is an occasional email with new photographs and open dates.

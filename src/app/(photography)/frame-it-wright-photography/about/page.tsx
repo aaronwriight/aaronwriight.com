@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 // About: Aaron's portrait beside the opening, then the story with a few photographs set out of line between paragraphs.
-// The portrait (_DSC0050-2.jpg) stands in until a new one is chosen.
+// The portrait (_DSC0050-2.jpg) stands in until a new one is chosen. The words are a first draft for Aaron to edit.
 export default function PhotographyAboutPage() {
   const used = new Set<string>();
   const [wide] = pickPhotos(1, used, isWide);
@@ -30,10 +30,10 @@ export default function PhotographyAboutPage() {
           <span className="fiw-eyebrow">about</span>
           <h1 className="fiw-title m-0 text-[clamp(2.8rem,6vw,4.2rem)]">Hi! I&apos;m Aaron.</h1>
           <p className="m-0 max-w-xl text-lg leading-relaxed">
-            [Your opening: who you are, where you&apos;re based, and what you love to photograph.]
+            I&apos;m a photographer based in Greater Boston –– and, by day, a cognitive scientist. I photograph people: couples and families, graduates and friends, and the occasional wedding. What I love most are the in-between moments: the laugh right after the pose, the glance nobody planned.
           </p>
           <p className="m-0 max-w-xl text-lg leading-relaxed">
-            [Why photography: how a cognitive scientist ends up behind the camera, and what you notice in people.]
+            My research asks how people connect in conversation: how we read each other, and what passes between us when we do. Photography asks the same question with a camera. I notice the hand that finds another, the kid who can&apos;t keep a straight face, the way people lean in when they feel at home, and I try to catch it before it&apos;s gone.
           </p>
         </div>
       </section>
@@ -48,7 +48,7 @@ export default function PhotographyAboutPage() {
         <div className="grid gap-5">
           <h2 id="how-i-work" className="fiw-title m-0 text-[2.4rem]">How I work</h2>
           <p className="m-0 max-w-xl text-lg leading-relaxed">
-            [What a session with you feels like: how you plan it together, how you guide people in front of the camera, and what happens after.]
+            Every session starts with a conversation. You tell me about your people, the places that matter, and the feeling you&apos;re after, and we plan it together, down to the spot with the best light. On the day, I&apos;ll guide you the whole way with easy prompts rather than stiff poses, so you can forget the camera and just be together. About three to four weeks later, your photographs arrive in a private Pic-Time gallery to download, share, and print.
           </p>
           <p className="m-0 max-w-xl text-lg leading-relaxed">
             Want to know more first? <Link href={photoPath("/contact")} className="fiw-link">Ask me anything</Link>.
