@@ -31,10 +31,10 @@ export const researchTrails = [
       "How do we regulate our internal and physiological states, and how does this shape how we perceive and engage in conversation?",
   },
   {
-    title: "Interpersonal synchrony",
+    title: "Interpersonal coordination",
     placard: "coordination",
     relation: ["Self", "↔", "Other"],
-    gloss: "Aligning and coordinating with others",
+    gloss: "Aligning and synchronizing with others",
     question:
       "How do speakers align their internal and physiological states and behavior to facilitate conversation?",
   },
