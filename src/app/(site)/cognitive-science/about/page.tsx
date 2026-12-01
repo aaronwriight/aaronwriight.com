@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ResearchTrailTabs } from "@/components/science/research-trail-tabs";
 import { TimelineSlider, type Moment } from "@/components/science/timeline-slider";
-import { ScienceShell, TopicDetails } from "@/components/science/science-content";
+import { ScienceShell } from "@/components/science/science-content";
 import { centralQuestion, researchFocus, researchSources, researchTrails } from "@/data/science";
 
 export const metadata: Metadata = {
   title: "science about",
   description: "Research interests and academic background for Aaron Wright",
 };
-
-// Trial: the three research trails as tabs, each tab its embodied-conversation placard. false puts back the fold-out list.
-const researchTrailsAsTabs = true;
 
 // The central question's three verbs, each underlined in its trail's placard hue.
 const verbPlacards: Record<string, string> = { infer: "inference", regulate: "regulation", coordinate: "coordination" };
@@ -48,15 +45,8 @@ const trailBodies = [
   </>,
 ];
 
-// Trial: the timeline as a sideways row of dated boxes, oldest on the left, drifting slowly like the creative page's
-// albums (src/components/science/timeline-slider.tsx). false puts back the vertical list, newest at the top.
-const timelineAsSlider = true;
-
-// Trial, for the sideways timeline: work that ran alongside an entry as a smaller box of its own on the line, just after
-// it. false keeps it inside its entry's box, under a thin rule.
-const alongsideApart = true;
-
-// The timeline, oldest first. Work that ran alongside an entry sits with it.
+// The timeline, oldest first, as a sideways row of dated boxes (src/components/science/timeline-slider.tsx). Work that
+// ran alongside an entry follows it as a smaller box of its own.
 const moments: Moment[] = [
   {
     date: "2020 – 2024",
@@ -137,23 +127,6 @@ const moments: Moment[] = [
   },
 ];
 
-function TimelineEntry({ date, secondary = false, children }: {
-  date: string;
-  secondary?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <li className={`timeline-entry${secondary ? " timeline-entry--side" : ""}`}>
-      <span className={`timeline-date${date === "Present" ? " timeline-date--now" : ""}`}>{date}</span>
-      {/* A secondary entry (alongside the one above) is set in by the same step as the research trails, its rule inside
-          the text column rather than on its edge. */}
-      <div className={`min-w-0 ${secondary ? "ml-5 border-l border-stone-200 pl-4 dark:border-stone-700" : ""}`}>
-        {children}
-      </div>
-    </li>
-  );
-}
-
 export default function CognitiveScienceAboutPage() {
   return (
     <ScienceShell title="about">
@@ -214,19 +187,8 @@ export default function CognitiveScienceAboutPage() {
             <span className="research-rule" aria-hidden="true" />
           </div>
 
-          {researchTrailsAsTabs ? (
-            <ResearchTrailTabs trails={researchTrails.map((trail, index) => ({ ...trail, body: trailBodies[index] }))} />
-          ) : (
-            <ul className="research-trails">
-              {researchTrails.map((trail, index) => (
-                <li key={trail.title}>
-                  <TopicDetails title={trail.title} question={trail.question} large>
-                    {trailBodies[index]}
-                  </TopicDetails>
-                </li>
-              ))}
-            </ul>
-          )}
+          {/* The three research trails as tabs, each tab its embodied-conversation placard. */}
+          <ResearchTrailTabs trails={researchTrails.map((trail, index) => ({ ...trail, body: trailBodies[index] }))} />
 
       </section>
 
@@ -236,18 +198,7 @@ export default function CognitiveScienceAboutPage() {
             I&apos;ve been privileged to work with and learn from several wonderful scholars, and my scientific lens is as much a product of their
             wisdom and prompting as it is formed around my own desire to mentor future scholars.
           </p>
-          {timelineAsSlider ? (
-            <TimelineSlider moments={moments} alongsideApart={alongsideApart} />
-          ) : (
-            <ul role="list" className="timeline not-prose">
-              {[...moments].reverse().flatMap((moment) => [
-                <TimelineEntry key={moment.date} date={moment.date}>{moment.body}</TimelineEntry>,
-                ...(moment.alongside ?? []).map((side, index) => (
-                  <TimelineEntry key={`${moment.date}-${index}`} date={side.date} secondary>{side.body}</TimelineEntry>
-                )),
-              ])}
-            </ul>
-          )}
+          <TimelineSlider moments={moments} />
       </section>
     </ScienceShell>
   );

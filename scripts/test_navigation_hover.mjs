@@ -13,16 +13,6 @@ const go = async (page, path) => { await page.goto(base + path, { waitUntil: "lo
 const text = async (locator) => (await locator.innerText()).replace(/\s+/g, " ").trim();
 const width = (locator) => locator.evaluate((element) => element.getBoundingClientRect().width);
 const centre = (locator) => locator.evaluate((element) => { const box = element.getBoundingClientRect(); return box.left + box.width / 2; });
-// With sideMenu "button", the world's menu sits behind a box; open it to stay (Enter on the box, as a click would) to
-// read it. With "list" it is always shown.
-async function openMenu(page) {
-  if (!(await page.locator(".side-toggle").count())) return;
-  await page.locator(".side-toggle").focus();
-  await page.keyboard.press("Enter");
-  await page.waitForTimeout(700);
-  assert.equal(await page.locator(".side-drawer[open]").count(), 1, "The menu button opens the drawer");
-  assert.equal(await page.locator(".side-drawer").evaluate((e) => getComputedStyle(e).opacity), "1", "It has slid and faded in");
-}
 
 try {
   for (const reducedMotion of ["no-preference", "reduce"]) {
@@ -69,94 +59,30 @@ try {
     const logoLeft = () => page.evaluate(() => document.querySelector("header.site-bar--worlds .site-wrap > div").getBoundingClientRect().left);
     const titleMiddle = () => page.locator(".side-page h1").evaluate((e) => e.getBoundingClientRect().top + parseFloat(getComputedStyle(e).lineHeight) / 2);
     const pageLeft = () => page.locator(".side-page").evaluate((e) => e.getBoundingClientRect().left);
-    // Which menu is on (sideMenu in src/lib/voice-trial.ts): "list" (always shown) or "button" (behind a box).
-    const mode = await page.locator(".side-layout").getAttribute("data-mode");
-    if (mode === "list") {
-      // The menu down the left, in line with the logo, its world's name level with the page's title, clear of the page;
-      // a narrower window keeps it so, the page still centred; it stays in view as you scroll.
-      const menu = page.locator(".side-layout > .side-menu");
-      const nameMiddle = () => menu.locator(".side-menu-name").evaluate((e) => { const box = e.getBoundingClientRect(); return box.top + box.height / 2; });
-      assert(Math.abs((await menu.evaluate((e) => e.getBoundingClientRect().left)) - (await logoLeft())) < 1.5, "The menu is in line with the logo");
-      assert(Math.abs((await nameMiddle()) - (await titleMiddle())) < 8, "The menu's name is level with the page's title");
-      // The page runs from the footer's night switch to just inside its copyright line, so the menu's own links stay
-      // clear of it.
-      const menuText = () => menu.evaluate((e) => Math.max(...[...e.querySelectorAll("a, p")].map((a) => a.getBoundingClientRect().right)));
-      const switchRight = () => page.locator(".site-footer button").evaluate((e) => e.getBoundingClientRect().right);
-      assert(Math.abs((await pageLeft()) - (await switchRight())) < 2, "The page starts at the footer's night switch");
-      assert((await menuText()) < (await pageLeft()), "The menu sits beside the page, not over it");
-      await page.setViewportSize({ width: 1024, height: 900 });
-      await page.waitForTimeout(300);
-      assert(Math.abs((await menu.evaluate((e) => e.getBoundingClientRect().left)) - (await logoLeft())) < 1.5, "The menu moves with the logo");
-      assert((await menuText()) < (await pageLeft()), "The menu keeps clear of the page in a narrower window");
-      assert(Math.abs((await pageLeft()) - (await switchRight())) < 2, "The page still starts at the night switch");
-      assert(Math.abs((await centre(page.locator(".side-page"))) - 512) < 2, "The page stays centred");
-      await page.setViewportSize({ width: 1440, height: 1000 });
-      await go(page, "/cognitive-science/about");
-      await page.mouse.wheel(0, 1500);
-      await page.waitForTimeout(300);
-      assert(await menu.evaluate((e) => { const box = e.getBoundingClientRect(); return box.top >= 0 && box.top < 60; }), "The menu stays in view as you scroll");
-      await go(page, "/cognitive-science/publications");
-    } else {
-      const toggle = page.locator(".side-toggle");
-      assert.equal(await toggle.getAttribute("aria-label"), "science menu");
-      const boxMiddle = () => toggle.evaluate((e) => { const box = e.getBoundingClientRect(); return box.top + box.height / 2; });
-      assert(Math.abs((await toggle.evaluate((e) => e.getBoundingClientRect().left)) - (await logoLeft())) < 1.5, "The box is in line with the logo");
-      assert(Math.abs((await boxMiddle()) - (await titleMiddle())) < 2, "The box is level with the page's title");
-      assert((await toggle.evaluate((e) => e.getBoundingClientRect().right)) < (await page.locator(".side-page").evaluate((e) => e.getBoundingClientRect().left)),
-        "The box sits beside the page, not over it");
-      // A narrower window: the box moves with the logo, and the page narrows to keep clear of it, still centred.
-      await page.setViewportSize({ width: 1024, height: 900 });
-      await page.waitForTimeout(300);
-      assert(Math.abs((await toggle.evaluate((e) => e.getBoundingClientRect().left)) - (await logoLeft())) < 1.5, "The box moves with the logo");
-      assert((await toggle.evaluate((e) => e.getBoundingClientRect().right)) < (await page.locator(".side-page").evaluate((e) => e.getBoundingClientRect().left)),
-        "The box keeps clear of the page in a narrower window");
-      assert(Math.abs((await centre(page.locator(".side-page"))) - 512) < 2, "The page stays centred");
-      await page.setViewportSize({ width: 1440, height: 1000 });
-      await page.waitForTimeout(300);
-      // Scrolled down a long page, the box stays in view near the window's top.
-      await go(page, "/cognitive-science/about");
-      await page.mouse.wheel(0, 1500);
-      await page.waitForTimeout(300);
-      assert(await toggle.evaluate((e) => { const box = e.getBoundingClientRect(); return box.top >= 0 && box.top < 40; }), "The box stays in view as you scroll");
-
-      await go(page, "/cognitive-science/publications");
-
-      // Pointing at the box drops the menu down under it, in line with it; moving onto the menu keeps it open; moving off
-      // closes it; Escape closes it too.
-      await page.mouse.move(600, 600);
-      await toggle.hover();
-      await page.waitForTimeout(700);
-      assert.equal(await page.locator(".side-drawer[open]").count(), 1, "Pointing at the box opens the menu");
-      const card = await page.locator(".side-drawer").boundingBox();
-      const box = await toggle.boundingBox();
-      assert(Math.abs(card.x - box.x) < 1.5 && card.y > box.y + box.height && card.y - (box.y + box.height) < 16, "The menu drops down just under the box");
-      await page.mouse.move(card.x + card.width / 2, card.y + card.height / 2, { steps: 6 });
-      await page.waitForTimeout(500);
-      assert.equal(await page.locator(".side-drawer[open]").count(), 1, "It stays open while the pointer is on it");
-      await page.mouse.move(1000, 600, { steps: 4 });
-      await page.waitForTimeout(800);
-      assert.equal(await page.locator(".side-drawer[open]").count(), 0, "Moving off the menu closes it");
-      await toggle.hover();
-      await page.waitForTimeout(600);
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(700);
-      assert.equal(await page.locator(".side-drawer[open]").count(), 0, "Escape closes a menu opened by pointing");
-
-      // Opened to stay (a click, or Enter), the menu stays (the world's pages, sub-pages only, never a page's own #sections, the way back,
-      // then home) until Escape or a click beside it.
-      await openMenu(page);
-      await page.mouse.move(1000, 600, { steps: 4 });
-      await page.waitForTimeout(700);
-      assert.equal(await page.locator(".side-drawer[open]").count(), 1, "Opened to stay, it stays when the pointer leaves");
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(700);
-      assert.equal(await page.locator(".side-drawer[open]").count(), 0, "Escape closes the drawer");
-      await openMenu(page);
-      await page.mouse.click(1200, 900);
-      await page.waitForTimeout(700);
-      assert.equal(await page.locator(".side-drawer[open]").count(), 0, "A click beside the drawer closes it");
-      await openMenu(page);
-    }
+    // The menu down the left, in line with the logo, its world's name level with the page's title, clear of the page;
+    // a narrower window keeps it so, the page still centred; it stays in view as you scroll.
+    const menu = page.locator(".side-layout > .side-menu");
+    const nameMiddle = () => menu.locator(".side-menu-name").evaluate((e) => { const box = e.getBoundingClientRect(); return box.top + box.height / 2; });
+    assert(Math.abs((await menu.evaluate((e) => e.getBoundingClientRect().left)) - (await logoLeft())) < 1.5, "The menu is in line with the logo");
+    assert(Math.abs((await nameMiddle()) - (await titleMiddle())) < 8, "The menu's name is level with the page's title");
+    // The page runs from the footer's night switch to just inside its copyright line, so the menu's own links stay
+    // clear of it.
+    const menuText = () => menu.evaluate((e) => Math.max(...[...e.querySelectorAll("a, p")].map((a) => a.getBoundingClientRect().right)));
+    const switchRight = () => page.locator(".site-footer button").evaluate((e) => e.getBoundingClientRect().right);
+    assert(Math.abs((await pageLeft()) - (await switchRight())) < 2, "The page starts at the footer's night switch");
+    assert((await menuText()) < (await pageLeft()), "The menu sits beside the page, not over it");
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.waitForTimeout(300);
+    assert(Math.abs((await menu.evaluate((e) => e.getBoundingClientRect().left)) - (await logoLeft())) < 1.5, "The menu moves with the logo");
+    assert((await menuText()) < (await pageLeft()), "The menu keeps clear of the page in a narrower window");
+    assert(Math.abs((await pageLeft()) - (await switchRight())) < 2, "The page still starts at the night switch");
+    assert(Math.abs((await centre(page.locator(".side-page"))) - 512) < 2, "The page stays centred");
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await go(page, "/cognitive-science/about");
+    await page.mouse.wheel(0, 1500);
+    await page.waitForTimeout(300);
+    assert(await menu.evaluate((e) => { const box = e.getBoundingClientRect(); return box.top >= 0 && box.top < 60; }), "The menu stays in view as you scroll");
+    await go(page, "/cognitive-science/publications");
     const science = page.getByRole("navigation", { name: "science pages", exact: true });
     const scienceLabels = (await science.getByRole("link").allTextContents()).filter((label) => label.trim());
     assert.deepEqual(scienceLabels.slice(0, 1), ["about"]);
@@ -171,21 +97,17 @@ try {
     assert.equal(await science.getByRole("button", { name: /projects submenu/ }).count(), 1, "projects has sub-pages");
     assert.deepEqual(await page.locator(".side-menu-back a").allTextContents(), ["← home"]);
 
-    // Following a link closes the drawer.
+    // Following a link in the menu goes there.
     await science.getByRole("link", { name: "mentorship", exact: true }).click();
     await page.waitForURL("**/cognitive-science/mentorship");
-    await page.waitForTimeout(400);
-    assert.equal(await page.locator(".side-drawer[open]").count(), 0, "Following a link closes the drawer");
 
     // A project's page: its branch open from the start, the page current, its parent one step back.
     await go(page, "/cognitive-science/projects/cortex");
-    await openMenu(page);
     assert.equal(await science.locator('[aria-current="page"]').innerText(), "cortex");
     assert.equal(await science.getByRole("button", { name: /projects submenu/ }).getAttribute("aria-expanded"), "true");
 
     // A smaller section sits in the creative panel under its project: venture › index › northeast 115.
     await go(page, "/venture/trails/mount-washington");
-    await openMenu(page);
     const creative = page.getByRole("navigation", { name: "creative pages", exact: true });
     assert.equal(await creative.locator('[aria-current="page"]').innerText(), "northeast 115");
     for (const label of ["projects", "venture", "index"]) {
@@ -225,8 +147,8 @@ try {
     const restingGlosses = await glossHeights();
     assert(Math.max(...widths) - Math.min(...widths) < 2, `Placards start even: ${widths}`);
     await placards.nth(0).scrollIntoViewIfNeeded();
-    // They resize in any column with room for it (46rem and up: the page beside the list menu, or the wider one with the
-    // "button" menu); only a narrower one keeps them even.
+    // They resize in any column with room for it (46rem and up, as the page beside the side menu is); only a narrower
+    // one keeps them even.
     const roomy = (await page.locator(".placards-wrap").evaluate((e) => e.clientWidth)) >= 46 * 16;
     assert(roomy, "At 1440px the research placards have room to resize");
     await placards.nth(0).hover();
@@ -270,11 +192,11 @@ try {
     }
 
     assert.deepEqual(errors, []);
-    console.log(`Passed ${reducedMotion}: top bar, footer worlds, banners, centred page, ${mode} menu (place, pages only, open branch, way back), placards, citations.`);
+    console.log(`Passed ${reducedMotion}: top bar, footer worlds, banners, centred page, side menu (place, pages only, open branch, way back, every sub-page), placards, citations.`);
     await page.close();
   }
 
-  // Phones: the menu (or its button, which opens it) sits above the page, nothing scrolls sideways.
+  // Phones: the menu sits above the page, nothing scrolls sideways.
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
   for (const path of ["/cognitive-science/about", "/creative", "/venture", "/contact"]) {
     await go(phone, path);
@@ -283,14 +205,6 @@ try {
     if (await listed.count()) {
       const [menuTop, pageTop] = await Promise.all([listed.evaluate((e) => e.getBoundingClientRect().top), phone.locator("article").first().evaluate((e) => e.getBoundingClientRect().top)]);
       assert(menuTop < pageTop, `The menu sits above the page on ${path}`);
-    }
-    const toggle = phone.locator(".side-toggle");
-    if (await toggle.count()) {
-      const [toggleBottom, pageTop] = await Promise.all([toggle.evaluate((e) => e.getBoundingClientRect().bottom), phone.locator("article").first().evaluate((e) => e.getBoundingClientRect().top)]);
-      assert(toggleBottom <= pageTop, `The menu button sits above the page on ${path}`);
-      await openMenu(phone);
-      assert(await phone.locator(".side-drawer").evaluate((e) => e.getBoundingClientRect().width <= innerWidth), `The drawer fits the phone on ${path}`);
-      await phone.keyboard.press("Escape");
     }
   }
   await phone.close();

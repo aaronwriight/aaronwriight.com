@@ -1,12 +1,10 @@
 import { SectionBanner, WithSideMenu } from "@/components/site/site-bars";
 import { sectionLinks, type NavigationItem } from "@/data/navigation";
 import { creativeMenu, sfiLinks } from "@/lib/creative-menu";
-import { readingMeasureTrial, typeScaleTrial } from "@/lib/voice-trial";
 
-
-// The article column, the full width between the bars' edges (the main site's frame, --site-max, narrower than Frame it
-// Wright's). Journal and venture posts keep a reading width on their own panels.
-export const articleClass = `prose prose-stone mx-auto min-w-0 w-full max-w-none text-left ${typeScaleTrial ? "type-scale" : "text-sm"}${readingMeasureTrial ? " measure" : ""} dark:prose-invert prose-headings:font-serif prose-headings:lowercase prose-a:text-olive prose-h2:text-sm prose-h2:font-medium prose-h2:tracking-normal prose-h2:normal-case`;
+// The article column, the full width of the centred page between the side menu and its matching space, its text on one
+// scale (.type-scale in globals.css). Journal and venture posts keep a reading width of their own.
+export const articleClass = `prose prose-stone mx-auto min-w-0 w-full max-w-none text-left type-scale dark:prose-invert prose-headings:font-serif prose-headings:lowercase prose-a:text-olive prose-h2:text-sm prose-h2:font-medium prose-h2:tracking-normal prose-h2:normal-case`;
 
 const creativeParentLinks = [
   ["projects", "/creative/projects"],
@@ -58,8 +56,8 @@ export function PageHeader({
   );
 }
 
-// Trial: the creative family's page titles and section headings in the upright serif, unspaced and a little larger
-// (no longer italic, Aaron's call, November 2026), science keeping its spaced mono ones. Empty the set to end the trial.
+// The creative family, whose pages take the creative world's colour (plum) and menu. Their titles and headings, like
+// science's, are in the upright serif (headers-smooth).
 const smoothHeaderSections = new Set(["creative", "scope for imagination", "venture", "literature"]);
 
 export async function SectionPageShell({

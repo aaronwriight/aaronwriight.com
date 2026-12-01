@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PortableText } from "@portabletext/react";
 import { notFound } from "next/navigation";
-import { postPanel } from "@/lib/voice-trial";
 import { myPortableTextComponents } from "@/components/portable-components";
 import { JournalShell } from "@/components/site/site-content";
 import { SfiPostList } from "@/components/site/sfi-post-list";
@@ -58,8 +57,8 @@ export default async function ScopeForImaginationEntryPage({ params }: { params:
 
   return (
     <JournalShell title={post.title} showTitle={false} years={years} backLink={[postYear, `/scope-for-imagination/${postYear}`]}>
-      {/* The post at a reading width, centred, on its own sand panel or straight on the page (postPanel). */}
-      <div className={`${postPanel ? "reading-panel " : ""}mx-auto w-full max-w-5xl`}>
+      {/* The post at a reading width, centred, straight on the page. */}
+      <div className="mx-auto w-full max-w-5xl">
         <div className="not-prose">
           {/* Laid out as on the journal's placards: the title and subtitle, then the tags (sfi first), the music and the
               date in one row. */}

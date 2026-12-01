@@ -305,8 +305,8 @@ html.dark .print-map { box-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 8px 18px -12px 
 a.print-placard:is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(60 40 20 / 0.2), 0 14px 26px -12px rgb(60 40 20 / 0.38); }
 html.dark .print-placard { box-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 8px 18px -12px rgb(0 0 0 / 0.6); }
 @media (prefers-reduced-motion: reduce) { .print-placard { transition: none; } }
-/* "split" (journalPlacardLayout): a smaller placard, its details on a sand tab across the top and its excerpt below on
-   the research placards' warm-stone surface, inside a thin border with softly rounded corners. */
+/* A journal post's placard (PostPlacard): its details on a sand tab across the top and its excerpt below on the research
+   placards' warm-stone surface, inside a thin border with softly rounded corners. */
 .journal-card { --card-surface: #fafaf9; --card-border: #d6d3d1; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--card-border); border-radius: 4px; background: var(--card-surface); box-shadow: 0 1px 2px rgb(60 40 20 / 0.08); transition: transform 0.25s ease, box-shadow 0.25s ease; }
 html.dark .journal-card { --card-surface: #1c1917; --card-border: #57534e; }
 .journal-card-head { position: relative; display: grid; gap: 0.5rem; padding: 1.25rem 1.4rem 1.2rem; background: var(--color-band); border-bottom: 1px solid var(--card-border); }
@@ -330,7 +330,6 @@ html.dark .post-card-foot :is(.post-card-music > p, .post-card-meta) { color: va
 .journal-card:has(.sfi-post-title-link:is(:hover, :focus-visible)) { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(60 40 20 / 0.14), 0 12px 22px -12px rgb(60 40 20 / 0.3); }
 @media (prefers-reduced-motion: reduce) { .journal-card { transition: none; } }
 /* A journal entry's placard (creative's journal) holds its own links, so it lifts when its title is pointed at. */
-.journal-placard:has(.sfi-post-title-link:is(:hover, :focus-visible)) { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(60 40 20 / 0.2), 0 14px 26px -12px rgb(60 40 20 / 0.38); }
 
 a.project-placard:is(:hover, :focus-visible) .project-placard-highlight {
   color: var(--project-highlight);
@@ -780,33 +779,19 @@ html.dark .site-section-bar, html.dark .site-footer { border-color: var(--color-
 
 .site-mono { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; }
 
-/* The science about page's research overview in display italic, sized to sit under the page's headings rather than
-   compete with them: the program's name with its line beneath, the central question on its own, and each trail's
-   question under its label, a size down, the list without bullets. The questions run the column's full width and hold
-   one line on laptop and wider screens, shrinking with the window until they reach their smallest size and wrap. */
+/* The science about page's research overview: the program's name in display italic with its line beneath, sized to
+   sit under the page's headings rather than compete with them. */
 .research-program { font-style: italic; font-weight: 500; font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.05; letter-spacing: -0.005em; color: var(--site-text-primary); }
 .research-program-line { font-size: clamp(1.02rem, 1.25vw, 1.15rem); line-height: 1.4; color: var(--site-text-secondary); }
-.research-question { font-style: italic; font-weight: 500; font-size: clamp(1.15rem, 1.75vw, 1.4rem); line-height: 1.2; text-wrap: pretty; color: var(--site-text-primary); }
-.research-subquestion { font-style: italic; font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.3; text-wrap: pretty; color: var(--site-text-primary); }
 
-/* Trial (smoothHeaderSections in src/components/site/site-content.tsx): the creative family's page titles and section
-   headings in the upright serif (no longer italic), unspaced and a little larger, while science keeps its spaced ones. */
+/* Page titles and section headings (headers-smooth: science's and the creative family's) in the upright serif,
+   unspaced and a little larger. */
 .headers-smooth .page-title { font-style: normal; font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.005em; }
-/* Trial (smoothMenusTrial in src/components/site/site-bars.tsx): the home page's and the creative world's menu links in
-   the upright serif, Frame it Wright's in the serif italic, a size up to match the mono's presence; their drop-downs
-   keep their own size. */
+/* The top bar's and Frame it Wright's menu links in the serif (Frame it Wright's italic), a size up from the base
+   menu's mono. */
 .site-nav--smooth > ul > li > a, .fiw-nav--smooth a { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.01em; }
 .fiw-nav--smooth a { font-style: italic; }
-/* Science's headings and labels in the mono: the page title, section headings and the research overview's labels (the
-   central question's, each trail's). The program's name and the questions stay in the serif italic. */
-.headers-mono .page-title { font-family: var(--font-mono); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.12em; }
-article.prose.headers-mono h2:not(:where(.not-prose, .not-prose *)), .headers-mono .section-heading { font-family: var(--font-mono); font-weight: 500; font-size: 0.88rem; letter-spacing: 0.12em; }
-.headers-mono .research-label { font-family: var(--font-mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.1em; }
 article.prose.headers-smooth h2:not(:where(.not-prose, .not-prose *)), .headers-smooth .section-heading { font-style: normal; font-weight: 500; font-size: 1.55rem; line-height: 1.15; letter-spacing: 0; }
-/* The trails are set in 1.25rem under the central question, the same step as the timeline's secondary entries. */
-.prose ul.research-trails { list-style: none; padding-left: 1.25rem; }
-.prose ul.research-trails > li { padding-left: 0; margin-block: 1.4rem; }
-.prose ul.research-trails > li::marker { content: none; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .site-nav a { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--site-text-primary); }
 .site-nav a[aria-current="page"] { color: var(--color-olive); }
@@ -859,17 +844,6 @@ html.dark :is(.section-heading, .subsection-heading, article.prose h2:not(:where
 /* A page can switch the contours off with an empty .no-contours element (none does at the moment). */
 html:has(.no-contours) .topo-background { display: none; }
 
-/* Journal posts (Scope for Imagination and Venture) sit on a panel of the footer's sand, with an even hairline all the
-   way round: the contours stay on the page and stop at the panel. */
-.reading-panel {
-  position: relative;
-  z-index: 0;
-  padding: 2.25rem 2.5rem 2.75rem;
-  background: var(--color-band);
-  border: 1px solid rgb(214 211 209 / 0.6);
-}
-html.dark .reading-panel { border-color: var(--color-stone-700); }
-@media (max-width: 639px) { .reading-panel { padding: 1.25rem 1.1rem 1.75rem; } }
 
 /* Post tags in little boxes, like the photographs' date stamps: monospaced, in a warm white box; each keeps its colour. */
 .tag-box {
@@ -936,9 +910,6 @@ html.dark .placard { --pl-surface: #1c1917; --pl-border: #57534e; --pl-muted: #a
 .rule-label::after { background: linear-gradient(to left, transparent, var(--rule-color)); }
 .research-rule { --rule-color: #a8a29e; display: block; height: 1px; margin-top: 1.1rem; background: linear-gradient(to right, transparent, var(--rule-color) 25%, var(--rule-color) 75%, transparent); }
 html.dark :is(.rule-label, .research-rule) { --rule-color: #78716c; }
-.rule-label--hue { color: var(--ink-l); }
-:is(.rule-label--hue, .research-rule--hue), html.dark :is(.rule-label--hue, .research-rule--hue) { --rule-color: var(--hue); }
-html.dark .rule-label--hue { color: var(--ink-d); }
 /* The central question and each trail's, one size, sized so each holds one line across the column on a laptop or wider
    (the longest, regulation's, sets it); narrower, they wrap, balanced. */
 .research-panel-question { margin: 0 auto; text-align: center; font-style: italic; font-weight: 500; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; color: var(--site-text-primary); }
@@ -969,35 +940,12 @@ html.dark .rule-label--hue { color: var(--ink-d); }
 }
 @media (prefers-reduced-motion: reduce) { .placard, .placard svg { transition: none; } }
 
-/* The science about page's timeline: the dates in the science mono down the left, on the first line of their entry
-   ("present" in olive), and entries that ran alongside the one above set in by a step, behind a thin rule. */
-:is(.page-body, .entry-body) ul.timeline, ul.timeline { display: grid; gap: 1.4rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-.timeline-entry { display: grid; gap: 0.25rem 1.5rem; align-items: baseline; }
-@media (min-width: 640px) { .timeline-entry { grid-template-columns: 7.5rem minmax(0, 1fr); } }
-.timeline-date { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; white-space: nowrap; color: var(--site-text-secondary); font-variant-numeric: tabular-nums; }
-.timeline-date--now { color: var(--color-olive); }
-/* An entry alongside the one above stays close to it, so the two read as a pair. */
-.timeline-entry--side { margin-top: -0.6rem; }
-.timeline-entry a { color: var(--color-olive); }
-
-/* Trial (typeScaleTrial in src/lib/voice-trial.ts): one scale of text sizes for the main site's pages.
-   text 17px (Cormorant sets small) · science page title 1.45rem mono · science section heading 1rem mono · labels 0.8rem
-   The creative family's italic page titles (up to 2.6rem) and section headings (1.55rem) keep their sizes. */
+/* One scale of text sizes for the main site's pages (articleClass): running text 17px (Cormorant sets small), with
+   room between lines; titles and section headings set by headers-smooth. */
 article.prose.type-scale { font-size: 1.0625rem; line-height: 1.7; }
-article.prose.type-scale.headers-mono .page-title { font-size: 1.45rem; letter-spacing: 0.1em; }
-article.prose.type-scale.headers-mono h2:not(:where(.not-prose, .not-prose *)), .type-scale.headers-mono .section-heading { font-size: 1rem; letter-spacing: 0.11em; margin-top: 3.75rem; }
-.type-scale.headers-mono .research-label { font-size: 0.8rem; }
 /* The page header's line under the title, a little larger to sit with the bigger text. */
 .type-scale header p.text-sm { font-size: 0.95rem; }
 
-/* Trial (readingMeasureTrial in src/lib/voice-trial.ts): running text stops at a reading width, left-aligned under the
-   page title; headings (their rules still cross the page) and wide pieces keep the full width. Pages with a floated
-   picture keep full-width text so it still wraps against the picture. */
-article.prose.measure { --measure: 40rem; }
-article.prose.measure .page-body:not(:has(.wrap-left, .wrap-right)) :is(p, ul, ol, blockquote, dl, h3, h4):not(:where(.not-prose, .not-prose *)) { max-width: var(--measure); }
-/* In the research overview everything hangs on the page's centre (the programme, the central question, the trail's
-   question), so its paragraphs sit in a centred column too. */
-article.prose.measure :is(#research-overview, .research-panel) > p { margin-inline: auto; }
 
 /* The science about page's timeline, sideways (src/components/science/timeline-slider.tsx): a line along the top with a
    dot for each moment, and under it a box per moment, its date in the mono and its text, with work that ran alongside
@@ -1038,9 +986,7 @@ html.dark .timeline-track { --tl-line: #57534e; --tl-box: rgb(28 25 23 / 0.78); 
 .timeline-moment--now .timeline-box > .timeline-stamp { color: var(--color-olive); }
 .timeline-text { font-size: 1rem; line-height: 1.6; color: var(--site-text-primary); text-wrap: pretty; }
 .timeline-text a { color: var(--color-olive); }
-.timeline-alongside { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--tl-box-border); }
-.timeline-alongside .timeline-text { font-size: 0.95rem; color: var(--site-text-secondary); }
-/* Work that ran alongside, as a box of its own (alongsideApart): narrower, its dot smaller, its box and text quieter. */
+/* Work that ran alongside, as a box of its own: narrower, its dot smaller, its box and text quieter. */
 .timeline-moment--side { flex-basis: min(15rem, 70%); }
 .timeline-moment--side .timeline-dot { top: calc(0.4rem - 0.2rem); left: 1.2rem; width: 0.4rem; height: 0.4rem; background: var(--tl-line); border-color: var(--tl-line); }
 .timeline-moment--side .timeline-box { background: transparent; border-style: dashed; }
@@ -1062,107 +1008,38 @@ html.dark .timeline-track { --tl-line: #57534e; --tl-box: rgb(28 25 23 / 0.78); 
   .footer-row:has(.footer-worlds) .footer-end { justify-self: center; }
   .footer-worlds { order: -1; }
 }
-/* A world's menu (WithSideMenu; sideMenu in src/lib/voice-trial.ts). The page is centred either way, on the same
-   centre as the banner and the footer's worlds.
-   "list": the menu always shown down the left, from the page header's height, and a matching space on the right, so
-   the page between them sits centred. Each side is as wide as the footer's left-hand links (wiki, GitHub, the night
-   switch: 10.35rem, the same at every width), so the page runs from the night switch's right edge to just inside the
-   copyright line. On phones the menu sits above the page. */
-.side-layout[data-mode="list"] { --menu-side: 10.35rem; display: grid; gap: 2rem; }
+/* A world's menu (WithSideMenu) down the left, from the page header's height, and a matching space on the right, so
+   the page between them sits centred, on the same centre as the banner and the footer's worlds. Each side is as wide as
+   the footer's left-hand links (wiki, GitHub, the night switch: 10.35rem, the same at every width), so the page runs
+   from the night switch's right edge to just inside the copyright line. On phones the menu sits above the page. */
+.side-layout { --menu-side: 10.35rem; display: grid; gap: 2rem; }
 @media (min-width: 48rem) {
-  .side-layout[data-mode="list"] { grid-template-columns: var(--menu-side) minmax(0, 1fr) var(--menu-side); column-gap: 0; align-items: start; }
-  .side-layout[data-mode="list"] > .side-menu { position: sticky; top: 2rem; padding-top: 0.55rem; padding-right: 1rem; }
+  .side-layout { grid-template-columns: var(--menu-side) minmax(0, 1fr) var(--menu-side); column-gap: 0; align-items: start; }
+  .side-layout > .side-menu { position: sticky; top: 2rem; padding-top: 0.55rem; padding-right: 1rem; }
   /* In the narrower column, nested pages step in a little less, so three levels still fit. */
-  .side-layout[data-mode="list"] > .side-menu .navigation-submenu-clip > ul { margin-left: 0.15rem; padding-left: 0.6rem; }
+  .side-layout > .side-menu .navigation-submenu-clip > ul { margin-left: 0.15rem; padding-left: 0.6rem; }
 }
 @media (max-width: 47.99rem) { .side-balance { display: none; } }
-/* "button": the page in a column centred on the page, and a small sand box with "≡" in it, its left edge in line with
-   the logo's (the frame's edge, so the two move together as the window resizes), centred on the page title's first
-   line (--title-middle, measured in WithSideMenu), staying in view as you scroll. The page column keeps clear of it,
-   narrowing if it must. On phones it is a "≡ science" button above the page. The menu drops down under the box as a
-   card, or slides in down the window's whole height with its pages in line with the logo and the box (drawerShape). */
-.side-layout[data-mode="button"] > .side-page { max-width: 60rem; margin-inline: auto; }
-.side-rail { margin-bottom: 1.75rem; }
-.side-toggle { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.35rem 0; border: 0; background: none; font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.01em; text-transform: lowercase; color: var(--site-text-secondary); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
-.side-toggle:is(:hover, :focus-visible) { color: var(--color-olive); }
-.side-toggle:focus-visible, .side-drawer-close:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
-.side-toggle svg, .side-drawer-close svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
-@media (min-width: 48rem) {
-  .side-layout[data-mode="button"] { position: relative; }
-  .side-layout[data-mode="button"] > .side-page { max-width: min(60rem, calc(100% - 6rem)); }
-  .side-layout[data-mode="button"] > .side-rail { position: absolute; top: 0; bottom: 0; left: 0; margin: 0; padding-top: calc(var(--title-middle, 1.25rem) - 1.125rem); }
-  .side-toggle {
-    position: sticky; top: 1.5rem; z-index: 30;
-    justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0;
-    border: 1px solid rgb(120 100 80 / 0.28); border-radius: 4px;
-    background: var(--color-band); box-shadow: 0 1px 3px rgb(60 40 20 / 0.12);
-  }
-  .side-toggle:is(:hover, :focus-visible) { border-color: var(--color-olive); }
-  .side-toggle svg { width: 1.05rem; height: 1.05rem; }
-  .side-toggle-name { display: none; }
-  html.dark .side-toggle { border-color: var(--color-stone-700); box-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
-  html.dark .side-toggle:is(:hover, :focus-visible) { border-color: var(--color-olive); }
-}
-/* The menu, opened: on paper, eased in (data-shown, set a frame after it opens) and eased back out. */
-.side-drawer {
-  position: fixed; z-index: 50; margin: 0; padding: 0; max-width: none; max-height: none;
-  border: 0; background: var(--color-paper); color: var(--site-text-primary); overflow-y: auto;
-  opacity: 0; transition: transform 0.3s cubic-bezier(0.55, 0, 0.75, 0.3), opacity 0.26s ease-in;
-}
-.side-drawer[data-shown] { transform: none; opacity: 1; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease-out; }
-.side-drawer .side-drawer-inner > * { opacity: 0; transition: opacity 0.18s ease-in; }
-.side-drawer[data-shown] .side-drawer-inner > * { opacity: 1; transition: opacity 0.4s ease-out 0.1s; }
-/* "dropdown": a card just under the box, its left edge in line with it, as tall as the menu. */
-.side-drawer[data-shape="dropdown"] {
-  inset: var(--anchor-y, 6rem) auto auto var(--frame-left, 1rem); width: max-content; min-width: 15rem; max-width: min(22rem, calc(100vw - 2rem));
-  height: auto; max-height: calc(100dvh - var(--anchor-y, 6rem) - 1rem);
-  border: 1px solid rgb(120 100 80 / 0.22); border-radius: 6px;
-  box-shadow: 0 2px 6px rgb(60 40 20 / 0.12), 0 16px 32px -16px rgb(60 40 20 / 0.35);
-  transform: translateY(-0.5rem);
-}
-.side-drawer[data-shape="dropdown"] .side-drawer-inner { padding: 1.35rem 3rem 1.35rem 1.5rem; }
-.side-drawer[data-shape="dropdown"] .side-drawer-close { top: 1.1rem; right: 0.75rem; }
-.side-drawer[data-shape="dropdown"]::backdrop { background: transparent; }
-/* "sheet": in from the window's left edge, down its whole height, its pages in line with the logo and the box. */
-.side-drawer[data-shape="sheet"] {
-  inset: 0 auto 0 0; width: min(calc(var(--frame-left, 0px) + 18rem), 92vw); height: 100dvh;
-  border-right: 1px solid rgb(120 100 80 / 0.2); box-shadow: 0 0 24px -8px rgb(60 40 20 / 0.35);
-  transform: translateX(-100%);
-}
-.side-drawer[data-shape="sheet"] .side-drawer-inner { padding: 2.25rem 1.75rem 2rem max(1.75rem, var(--frame-left, 0px)); }
-.side-drawer[data-shape="sheet"]::backdrop { background: rgb(28 25 23 / 0); transition: background-color 0.4s ease; }
-.side-drawer[data-shape="sheet"][data-shown]::backdrop { background: rgb(28 25 23 / 0.15); }
-html.dark .side-drawer { border-color: var(--color-stone-700); box-shadow: 0 2px 6px rgb(0 0 0 / 0.4), 0 16px 32px -16px rgb(0 0 0 / 0.7); }
-.side-drawer-inner { position: relative; min-height: 100%; }
-.side-drawer-close { position: absolute; top: 2.2rem; right: 1.25rem; display: inline-flex; padding: 0.4rem; border: 0; background: none; color: var(--site-text-secondary); cursor: pointer; }
-.side-drawer-close:hover { color: var(--color-olive); }
-@media (prefers-reduced-motion: reduce) { .side-drawer, .side-drawer[data-shown], .side-drawer::backdrop, .side-toggle, .side-drawer .side-drawer-inner > *, .side-drawer[data-shown] .side-drawer-inner > * { transition: none; } }
-.side-menu-name { margin: 0 0 0.9rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--site-text-auxiliary); font-family: var(--font-mono); }
 .side-menu .site-navigation { font-size: inherit; color: inherit; }
-.side-menu[data-voice="mono"] .site-navigation a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; }
-.side-menu[data-voice="smooth"] .site-navigation a { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.01em; }
+.side-menu .site-navigation a { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.01em; }
 /* Nested pages step in by a little less than the old side menu, with no rule beside them, and the serif a size down, so
    three levels fit. */
 .side-menu .navigation-submenu-clip > ul { margin-left: 0.3rem; padding-left: 0.7rem; border-left: 0; }
-.side-menu[data-voice="smooth"] .navigation-submenu a { font-size: 0.95rem; }
+.side-menu .navigation-submenu a { font-size: 0.95rem; }
 .side-menu .site-navigation a { color: var(--site-text-primary); }
 .side-menu .site-navigation a[aria-current="page"] { color: var(--color-olive); }
 .side-menu .site-navigation .navigation-submenu a { color: var(--site-text-secondary); }
 .side-menu .site-navigation .navigation-submenu a[aria-current="page"] { color: var(--color-olive); }
 /* The way back, under the pages: small and grey, as the old side menu had it. */
-.side-menu-back { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; margin-top: 1.4rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: lowercase; }
+.side-menu-back { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; margin-top: 1.4rem; font-family: var(--font-serif); font-size: 0.9rem; letter-spacing: 0.01em; text-transform: lowercase; }
 .side-menu-back a { color: var(--site-text-secondary); white-space: nowrap; }
 .side-menu-back a:hover { color: var(--color-olive); text-decoration: none; }
-.side-menu[data-voice="mono"] .side-menu-back { font-family: var(--font-mono); font-size: 0.68rem; }
-.side-menu[data-voice="smooth"] .side-menu-back { font-family: var(--font-serif); font-size: 0.9rem; letter-spacing: 0.01em; }
 /* The world's name at the top of the menu: upright, at the size of a page's section headings ("timeline"), in the
    primary ink. */
-.side-menu[data-voice="smooth"] .side-menu-name { margin-bottom: 1.1rem; font-family: var(--font-serif); font-style: normal; font-weight: 500; font-size: 1.55rem; line-height: 1.15; letter-spacing: 0; text-transform: lowercase; color: var(--site-text-primary); }
-/* The sand banner under the top bar (SectionBanner; sectionBanner in src/lib/voice-trial.ts). */
+.side-menu-name { margin: 0 0 1.1rem; font-family: var(--font-serif); font-style: normal; font-weight: 500; font-size: 1.55rem; line-height: 1.15; letter-spacing: 0; text-transform: lowercase; color: var(--site-text-primary); }
+/* The sand banner under the top bar (SectionBanner): one centred line. */
 .section-banner > .site-wrap { min-height: 3.6rem; }
-.section-banner-name { font-family: var(--font-serif); font-style: normal; font-size: 1.35rem; line-height: 1.1; color: var(--site-text-primary); }
-.section-banner-line { font-family: var(--font-serif); font-style: normal; font-size: 0.95rem; color: var(--site-text-secondary); text-align: right; }
-.section-banner[data-banner="centred"] .section-banner-line { font-size: 1.05rem; text-align: center; text-wrap: balance; }
+.section-banner-line { font-family: var(--font-serif); font-style: normal; font-size: 1.05rem; color: var(--site-text-secondary); text-align: center; text-wrap: balance; }
 .section-banner-lead { color: inherit; font-weight: inherit; }
 /* Each world's colour. Creative is plum (palette.json's plum, and pink at night); contact (and the wiki) is social inference's
    blue (the science placards' .placard--inference). On a page whose main is the creative world's or contact's, olive (the
@@ -1180,9 +1057,3 @@ body:has(main[data-world="contact"]) { --color-olive: var(--world-contact); --co
 :is(.site-nav, .footer-worlds) a[data-world="contact"]:is([aria-current="page"], :hover, :focus-visible) { color: var(--world-contact); }
 :is(.site-nav, .footer-worlds) a[data-world]:not([aria-current="page"]):is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 :is(.site-nav, .footer-worlds) a[data-world][aria-current="page"] { text-decoration: none; }
-/* The home page's quote under the plaques (homeQuote). */
-.home-quote { margin: 0.5rem auto 0; max-width: 34rem; text-align: center; }
-.home-quote blockquote { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; line-height: 1.6; color: var(--site-text-secondary); text-wrap: balance; }
-.home-quote blockquote b { font-weight: 500; color: var(--site-text-primary); }
-.home-quote--wide { max-width: none; margin-top: 1.5rem; }
-.home-quote figcaption { margin-top: 0.5rem; font-family: var(--font-serif); font-style: italic; font-size: 0.75rem; color: var(--site-text-auxiliary); }

@@ -1,20 +1,10 @@
 // The research program: its name (under "science" on the home page's plaque), its line and central question (the
-// science about page's research overview), and its three trails (the about page and the mentorship page). Two names
-// are on trial: set researchFocus to framings.conversation or framings.communication.
-const framings = {
-  conversation: {
-    name: "embodied conversation",
-    title: "Embodied Conversation",
-    line: "the cognitive, social, affective, and interoceptive processes underlying human communication",
-  },
-  communication: {
-    name: "embodied communication",
-    title: "Embodied Communication",
-    line: "the cognitive, social, affective, and interoceptive processes at work when people talk with one another",
-  },
+// science about page's research overview), and its three trails (the about page and the mentorship page).
+export const researchFocus = {
+  name: "embodied conversation",
+  title: "Embodied Conversation",
+  line: "the cognitive, social, affective, and interoceptive processes underlying human communication",
 };
-
-export const researchFocus = framings.conversation;
 
 // Its three verbs are the three trails, in order.
 export const centralQuestion =

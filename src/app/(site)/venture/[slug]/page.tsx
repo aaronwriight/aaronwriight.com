@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { postPanel } from "@/lib/voice-trial";
 import { SfiPostHeader } from "@/components/site/sfi-post-header";
 import { VentureShell } from "@/components/site/site-content";
 import { getAllVentureEntries, getVentureEntry } from "@/lib/venture-entries";
@@ -38,8 +37,8 @@ export default async function VentureEntryPage({ params }: { params: Promise<{ s
 
   return (
     <VentureShell title={entry.subtitle} showTitle={false} backLink={["index", "/venture/index"]}>
-      {/* The post at a reading width, centred, on its own sand panel or straight on the page (postPanel). */}
-      <div className={`${postPanel ? "reading-panel " : ""}mx-auto w-full max-w-3xl`}>
+      {/* The post at a reading width, centred, straight on the page. */}
+      <div className="mx-auto w-full max-w-3xl">
         <div className="not-prose">
           {/* Laid out as on the journal's placards: the title and subtitle, then the collections and tags (venture
               first), the music, and the date with the trip under it, in one row; the excerpt below. */}

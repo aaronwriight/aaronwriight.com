@@ -5,7 +5,6 @@ import { photoPath, photographyUnderConstruction } from "@/data/photography";
 import { researchFocus } from "@/data/science";
 import { ConstructionPlaque } from "@/components/site/construction-plaque";
 import { chosenPhotos, isUpright, portfolioPhotos } from "@/lib/photography";
-import { homeQuote } from "@/lib/voice-trial";
 
 export const metadata: Metadata = {
   title: "aaron wright | cognitive scientist, photographer, artist",
@@ -52,8 +51,7 @@ function DialogueArt() {
   );
 }
 
-// Where "scope for imagination" comes from (Anne of Green Gables). Where it sits is on trial: homeQuote in
-// src/lib/voice-trial.ts.
+// Where "scope for imagination" comes from (Anne of Green Gables), always the whole of it.
 const wholeQuote = (
   <>
     Well, that is one of the things to find out sometime. Isn&apos;t it splendid to think of all the things there are to
@@ -61,9 +59,7 @@ const wholeQuote = (
     so interesting if we know all about everything, would it?
   </>
 );
-const lastLine = <>There&apos;d be no <b>scope for imagination</b> then, would there?</>;
-
-// The quote in a sand band, the footer's colour: under the site bar ("banner") or just above the footer ("footer").
+// The quote in a sand band, the footer's colour, under the site bar.
 function QuoteBand() {
   return (
     <section aria-label="Anne of Green Gables" className="site-section-bar">
@@ -84,7 +80,7 @@ export default function FrontDoorPage() {
   const photo = chosenPhotos.plaque ?? portfolioPhotos.find((item) => !isUpright(item)) ?? portfolioPhotos[0];
   return (
     <>
-      {homeQuote === "banner" && <QuoteBand />}
+      <QuoteBand />
     <main className="front-door flex-1">
       <div className="front-door-stage">
         <nav aria-label="Sections" className="front-door-plaques">
@@ -109,15 +105,8 @@ export default function FrontDoorPage() {
         <div className="front-door-taglines" aria-hidden="true">
           {rooms.map(({ room, tagline }) => <span key={room} data-tagline={room}>{tagline}</span>)}
         </div>
-        {(homeQuote === "below" || homeQuote === "wide") && (
-          <figure className={homeQuote === "wide" ? "home-quote home-quote--wide" : "home-quote"}>
-            <blockquote>{wholeQuote} {lastLine}</blockquote>
-            <figcaption>- Anne of Green Gables, L. M. Montgomery</figcaption>
-          </figure>
-        )}
       </div>
     </main>
-      {homeQuote === "footer" && <QuoteBand />}
     </>
   );
 }

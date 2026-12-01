@@ -10,7 +10,7 @@ export type Moment = {
   alongside?: { date: string; body: React.ReactNode }[];
 };
 
-type Blip = { date: string; body: React.ReactNode; side: boolean; alongside: Moment["alongside"] };
+type Blip = { date: string; body: React.ReactNode; side: boolean };
 
 // How long the row rests on the oldest box before it starts. Its speed is the albums' too (src/lib/carousel.ts).
 const restAtStart = 3500;
@@ -23,9 +23,8 @@ const restAtStart = 3500;
 // off at the edges fade, and so do the edges, so the row reads as running on. Without JavaScript it is a plain
 // scrolling row with nothing faded.
 //
-// Work that ran alongside a moment sits in that moment's box under a thin rule, or, with alongsideApart, in a smaller
-// box of its own on the line, just after it.
-export function TimelineSlider({ moments, alongsideApart = false }: { moments: Moment[]; alongsideApart?: boolean }) {
+// Work that ran alongside a moment sits in a smaller box of its own on the line, just after it.
+export function TimelineSlider({ moments }: { moments: Moment[] }) {
   const track = useRef<HTMLOListElement>(null);
   const [ready, setReady] = useState(false);
   const [shown, setShown] = useState("");
@@ -34,12 +33,10 @@ export function TimelineSlider({ moments, alongsideApart = false }: { moments: M
   const held = useRef(false);
   const heldUntil = useRef(0);
 
-  const blips: Blip[] = alongsideApart
-    ? moments.flatMap((moment) => [
-        { date: moment.date, body: moment.body, side: false, alongside: undefined },
-        ...(moment.alongside ?? []).map((side) => ({ date: side.date, body: side.body, side: true, alongside: undefined })),
-      ])
-    : moments.map((moment) => ({ date: moment.date, body: moment.body, side: false, alongside: moment.alongside }));
+  const blips: Blip[] = moments.flatMap((moment) => [
+    { date: moment.date, body: moment.body, side: false },
+    ...(moment.alongside ?? []).map((side) => ({ date: side.date, body: side.body, side: true })),
+  ]);
 
   useEffect(() => {
     const el = track.current;
@@ -148,12 +145,6 @@ export function TimelineSlider({ moments, alongsideApart = false }: { moments: M
             <div className="timeline-box">
               {blip.date && <p className="timeline-stamp">{blip.date}</p>}
               <div className="timeline-text">{blip.body}</div>
-              {blip.alongside?.map((side, sideIndex) => (
-                <div key={sideIndex} className="timeline-alongside">
-                  {side.date && <p className="timeline-stamp">{side.date}</p>}
-                  <div className="timeline-text">{side.body}</div>
-                </div>
-              ))}
             </div>
           </li>
         ))}
