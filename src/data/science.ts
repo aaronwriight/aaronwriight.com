@@ -20,7 +20,7 @@ export const researchTrails = [
     relation: ["Self", "←", "Other"],
     gloss: "Interpreting and intuiting others",
     question:
-      "How do we infer others’ internal and physiological states, and how do our own states shape these inferences?",
+      "How do we infer others’ internal and physiological states from their language, and how do our own states shape these inferences?",
   },
   {
     title: "Interoceptive regulation",
