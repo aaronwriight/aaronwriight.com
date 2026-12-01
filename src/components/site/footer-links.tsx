@@ -24,7 +24,7 @@ export function GitHubIcon() {
 export function SiteFooterLinks({ children }: { children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2 leading-none">
-      <Link href="/about" className="site-mono leading-none text-stone-500">wiki</Link>
+      <Link href="/about" className="footer-link site-mono leading-none">wiki</Link>
       <span aria-hidden="true" className="leading-none text-stone-400">•</span>
       <a href="https://github.com/aaronwriight" aria-label="GitHub" title="GitHub" className="footer-icon">
         <GitHubIcon />

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function CvPage() {
   return (
     <ScienceShell title="cv">
-      <p><ExternalLink href="/files/cv/WrightAaron_cv_2026_current.pdf">download cv</ExternalLink></p>
+      <p><ExternalLink href="/files/cv/WrightAaron_cv_2026_current.pdf?v=2026-11-30">download cv</ExternalLink></p>
     </ScienceShell>
   );
 }

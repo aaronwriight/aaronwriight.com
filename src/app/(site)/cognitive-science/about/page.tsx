@@ -116,13 +116,12 @@ const moments: Moment[] = [
         <Link href="https://copsy.brown.edu">Cognitive and Psychological Sciences (CoPsy)</Link> and{" "}
         <Link href="https://carney.brown.edu">Carney Institute for Brain Science</Link> at Brown, working with{" "}
         <Link href="https://fpetzschner.com/about/">Frederike Petzschner</Link> and her team to study embodied intelligence –– how brain-body
-        interactions shape learning, emotion, and psychiatric vulnerability –– using computational modeling, neuroimaging (EEG, fMRI), and
-        behavioral methods.
+        interactions shape learning, emotion, and psychiatric vulnerability.
       </>
     ),
     alongside: [
       {
-        date: "",
+        date: "2026",
         body: (
           <>
             I also continued working with Oriel&apos;s group, extending our work to consider how individuals&apos; affective experiences

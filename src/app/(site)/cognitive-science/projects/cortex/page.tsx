@@ -36,7 +36,11 @@ export default function CortexProjectPage() {
       </p>
       <p>Every step, in either modality, has the same shape:</p>
       <pre className="not-prose overflow-x-auto rounded border border-stone-300/60 bg-paper-tint p-4 font-mono text-xs leading-relaxed dark:border-stone-700">
-        <code>result = operation(data, cfg=cfg, params=params)</code>
+        <code>
+          {"result = cx.<modality>.<family>.<operation>(data, cfg, params)\n\n"}
+          <span className="text-stone-500"># for example, preparing raw fMRI runs:</span>
+          {"\nresult = cx.fmri.preproc.run(data, cfg, params)"}
+        </code>
       </pre>
       <p>
         The scientific choices (a filter cutoff, an epoch window, a contrast) live in <em>params</em>; the practical ones (where outputs go, how

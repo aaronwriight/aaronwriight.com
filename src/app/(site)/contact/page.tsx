@@ -28,7 +28,7 @@ export default function ContactPage() {
           </p>
           <p className="text-xs lowercase tracking-wider">
             <Link
-              href="/files/cv/WrightAaron_cv_2026_current.pdf?v=2026-11-04"
+              href="/files/cv/WrightAaron_cv_2026_current.pdf?v=2026-11-30"
               target="_blank"
               rel="noopener noreferrer"
               className="text-olive"
@@ -37,7 +37,7 @@ export default function ContactPage() {
             </Link>{" "}
             <span className="text-stone-400">|</span>{" "}
             <Link
-              href="/files/resume/WrightAaron_resume_Research_2026_current.pdf?v=2026-11-04"
+              href="/files/resume/WrightAaron_resume_Research_2026_current.pdf?v=2026-11-30"
               target="_blank"
               rel="noopener noreferrer"
               className="text-olive"

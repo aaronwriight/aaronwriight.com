@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PortableText } from "@portabletext/react";
 import { notFound } from "next/navigation";
+import { postPanel } from "@/lib/voice-trial";
 import { myPortableTextComponents } from "@/components/portable-components";
 import { JournalShell } from "@/components/site/site-content";
 import { SfiPostList } from "@/components/site/sfi-post-list";
@@ -57,10 +58,12 @@ export default async function ScopeForImaginationEntryPage({ params }: { params:
 
   return (
     <JournalShell title={post.title} showTitle={false} years={years} backLink={[postYear, `/scope-for-imagination/${postYear}`]}>
-      {/* The post on its own solid panel at a reading width, centred; the contours stay on the page around it. */}
-      <div className="reading-panel mx-auto w-full max-w-5xl">
+      {/* The post at a reading width, centred, on its own sand panel or straight on the page (postPanel). */}
+      <div className={`${postPanel ? "reading-panel " : ""}mx-auto w-full max-w-5xl`}>
         <div className="not-prose">
-          <SfiPostHeader post={post} large className="border-b border-stone-300 pb-7 dark:border-stone-700" />
+          {/* Laid out as on the journal's placards: the title and subtitle, then the tags (sfi first), the music and the
+              date in one row. */}
+          <SfiPostHeader post={post} large card journal="sfi" className="border-b border-stone-300 pb-7 dark:border-stone-700" />
         </div>
 
         <div className="entry-body prose prose-stone mt-10 w-full max-w-none font-serif text-sm leading-7 dark:prose-invert prose-headings:font-serif prose-a:text-olive prose-img:my-10 prose-img:w-full">

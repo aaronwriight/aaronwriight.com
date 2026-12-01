@@ -1,7 +1,6 @@
-// Trial: each world in its own type voice. The creative world's menus, breadcrumbs and drop-downs, and Frame it Wright's
-// menu, in the serif italic; science's (and contact's) menus, breadcrumbs and drop-downs, and science's headings and
-// labels, in the mono. Set to false to end the trial. (The creative family's page titles and section headings are a
-// separate trial: smoothHeaderSections in src/components/site/site-content.tsx.)
+// Trial: the menus in the serif (science's mono retired November 2026, so every world's are in the upright serif,
+// Frame it Wright's in the italic). Set to false to put them back in the mono. (The creative family's page titles and
+// section headings are a separate trial: smoothHeaderSections in src/components/site/site-content.tsx.)
 export const smoothMenusTrial = true;
 
 // Trial: one scale of text sizes for the main site's pages. Running text a size up, 17px instead of 14px (Cormorant
@@ -16,28 +15,34 @@ export const typeScaleTrial = true;
 // Set to false to end the trial (.measure in globals.css).
 export const readingMeasureTrial = false;
 
-// Trial: one top bar instead of two. On the home page it lists the worlds, as before; inside a world the name reads
-// "aaron wright / science" (the world's name opens a menu of the others) and the right side lists that world's pages,
-// then contact. The sand-coloured section bar goes away. Set to false to put back the site bar over the section bar
-// (OneBar in src/components/site/site-bars.tsx; .one-bar in globals.css).
-export const oneBarTrial = true;
+// Where a world's menu goes (WithSideMenu in src/components/site/site-bars.tsx), the page centred either way: "list"
+// (the menu always shown down the left from the page header's height, a matching space on the right) or "button" (a
+// small sand box with "≡" in it, level with the page's title, that opens the menu).
+export const sideMenu: "list" | "button" = "list";
 
-// Which one bar: "pages" (the name alone on the left, this world's pages and contact on the right, the worlds in the
-// middle of the footer), "side" (the home page's bar everywhere, this world's pages in a menu down the right of the page)
-// or "path" (the first trial, the name as a path, "aaron wright / science").
-export const oneBarStyle: "pages" | "side" | "path" = "side";
+// For "button", how the menu opens: "dropdown" (a card dropping down just under the box) or "sheet" (sliding in from the
+// left, down the window's whole height).
+export const drawerShape: "dropdown" | "sheet" = "dropdown";
 
-// For "side": which side of the page the menu runs down.
-export const sidePanel: "left" | "right" = "left";
+// Trial: creative's journal (/creative/journal) lists its entries as placards (the project placards' print, without a
+// picture: journal, title, subtitle, date and place, music, tags, excerpt). Set to false for the plain list.
+export const journalPlacards = true;
 
-// For "side": the sand banner back under the top bar on science's and creative's pages, with no menu in it. "line":
-// the world's name on the left ("embodied conversation", "creative") and a line about it on the right. "quote": a line
-// centred (science's central question; creative's Anne of Green Gables). "off": no banner. (SectionBanner in
-// src/components/site/site-bars.tsx.)
-export const sectionBanner: "line" | "quote" | "off" = "line";
+// For journalPlacards, the placard (its excerpt a size up, at 1.05rem): across the column with the excerpt in "pull"
+// (the right half, at the bottom, set off by a thin rule on its left, like a pull quote), "top" (the right half, level
+// with the title) or "stacked" (under the details, after a thin rule); or "split", a placard with its details on a sand
+// tab across the top half (the journal, the title and subtitle a size up, then one row: the tags, the music, and the
+// date on the right) and its excerpt below on the research placards' surface.
+export const journalPlacardLayout: "split" | "pull" | "top" | "stacked" = "split";
 
-// The banner's colour: "sand" (the footer's, as the old section bar had it) or "dark" (a deep brown with light text).
-export const sectionBannerTone: "sand" | "dark" = "sand";
+// Trial: a journal or venture post on its own sand panel (.reading-panel), the contours around it. Set to false for the
+// post straight on the page, at the same reading width.
+export const postPanel = false;
+
+// The sand banner under the top bar on science's, creative's and contact's pages (SectionBanner in
+// src/components/site/site-bars.tsx): "line" (the world's name on the left, its line on the right) or "centred" (the
+// line alone, centred: the top bar and the side panel already name the world).
+export const sectionBanner: "line" | "centred" = "centred";
 
 // Where the home page's Anne of Green Gables quote (always the whole of it) sits: "banner" (the sand band under the top
 // bar, as before), "below" (under the plaques, narrower than their row), "wide" (under the plaques, as wide as their

@@ -2,8 +2,7 @@
 
 import { SanityGuide } from "@/sanity/types/guides";
 import { GuideThumbnail } from "./thumbnail";
-import { SectionBar } from "@/components/site/site-bars";
-import { sectionLinks } from "@/data/navigation";
+import { SectionBanner } from "@/components/site/site-bars";
 
 function sortableGuideDate(guide: SanityGuide): string {
   return /^\d{4}-\d{2}-\d{2}$/.test(guide.date_of_guide ?? "") ? guide.date_of_guide : "";
@@ -26,8 +25,8 @@ export default function Guides({ guides }: { guides: SanityGuide[] }) {
 
   return (
     <>
-      {/* Stories & guides lives in the creative menu, so it carries the creative bar. */}
-      <SectionBar section="creative" href="/creative" links={sectionLinks.creative} />
+      {/* Stories & guides lives in the creative menu, so it carries the creative banner. */}
+      <SectionBanner section="creative" />
     <main className="relative flex-1" data-world="creative">
       <div className="site-wrap py-11">
         <section className="w-full self-start space-y-8 text-left">

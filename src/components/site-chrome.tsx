@@ -38,8 +38,7 @@ export default function SiteChrome({
         <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
         <TopoBackground />
         <div className="flex min-h-screen flex-col">
-          {/* The site bar, after Frame it Wright Photography's: the mark and name on the left, the worlds on the right.
-              With oneBarTrial, a page whose shell draws the one bar hides this one (.one-bar in globals.css). */}
+          {/* The site bar, after Frame it Wright Photography's: the mark and name on the left, the worlds on the right. */}
           <header className="site-bar site-bar--worlds">
             <div className="site-wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
               <div className="flex items-center gap-3">
@@ -64,7 +63,7 @@ export default function SiteChrome({
                 <ThemeToggle />
               </SiteFooterLinks>
               <FooterWorlds />
-              <span className="site-mono footer-end">© {new Date().getFullYear()} <HomeLink className="text-stone-500">Aaron Wright</HomeLink></span>
+              <span className="site-mono footer-end">© {new Date().getFullYear()} <HomeLink className="footer-link">Aaron Wright</HomeLink></span>
             </div>
           </footer>
         </div>

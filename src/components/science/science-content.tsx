@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { SectionBar, WithSideMenu } from "@/components/site/site-bars";
+import { SectionBanner, WithSideMenu } from "@/components/site/site-bars";
 import { PageHeader, articleClass } from "@/components/site/site-content";
 import { smoothMenusTrial } from "@/lib/voice-trial";
 
@@ -16,15 +15,13 @@ export function ScienceShell({
   parentLinks?: string[][];
   children: React.ReactNode;
 }) {
-  // Breadcrumbs, as in the creative bars: a project's page reads "cognitive science / projects".
-  const near = (parentLinks ?? []).find(([, href]) => href !== "/");
   return (
     <>
-      <SectionBar section="cognitive science" href="/cognitive-science" links={scienceLinks} trail={near ? [near[0], near[1]] : undefined} current={title} />
+      <SectionBanner section="cognitive science" />
       <main className="flex-1">
       <div className="site-wrap py-11">
         {/* Science's titles and headings in creative's upright serif (the mono retired, November 2026). */}
-        <WithSideMenu section="cognitive science" home="/cognitive-science" links={scienceLinks} back={parentLinks}>
+        <WithSideMenu section="cognitive science" links={scienceLinks} back={parentLinks}>
         <article className={smoothMenusTrial ? `${articleClass} headers-smooth` : articleClass}>
           <PageHeader title={title} subtitle={subtitle} />
           <div className="page-body mt-8 space-y-5">{children}</div>
@@ -88,16 +85,5 @@ export function TopicDetails({
   );
 }
 
-export function ExternalLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </Link>
-  );
-}
+// A link that opens in a new tab (kept in its own file, re-exported here for the pages that import it from here).
+export { ExternalLink } from "@/components/science/external-link";

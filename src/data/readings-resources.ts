@@ -1,4 +1,6 @@
 export type Reading = {
+  // The whole APA citation, its italic parts (a journal's name and volume, a book's title, a preprint's title) between
+  // asterisks.
   title: string;
   href: string;
   tags: string[];
@@ -100,109 +102,109 @@ export const readingTags = [
 
 export const readings: Reading[] = [
   {
-    title: "Botch, T. L., & Finn, E. S. (2025). Sensory context as a universal principle of language in humans and LLMs. PsyArXiv Preprints.",
+    title: "Botch, T. L., & Finn, E. S. (2025). *Sensory context as a universal principle of language in humans and LLMs*. PsyArXiv Preprints.",
     href: "https://osf.io/preprints/psyarxiv/nz5eg_v1",
     tags: ["language", "computational"],
     favorite: true,
   },
   {
-    title: "Celen, E., van Rijn, P., Lee, H., & Jacoby, N. (2025). Are Expressions for Music Emotions the Same Across Cultures?. arXiv preprint arXiv:2502.08744.",
+    title: "Celen, E., van Rijn, P., Lee, H., & Jacoby, N. (2025). *Are Expressions for Music Emotions the Same Across Cultures?* arXiv preprint arXiv:2502.08744.",
     href: "https://arxiv.org/pdf/2502.08744",
     tags: ["language", "emotion", "computational", "culture"],
   },
   {
-    title: "Dingemanse, M., & Enfield, N. J. (2024). Interactive repair and the foundations of language. Trends in Cognitive Sciences, 28(1), 30-42.",
+    title: "Dingemanse, M., & Enfield, N. J. (2024). Interactive repair and the foundations of language. *Trends in Cognitive Sciences, 28*(1), 30-42.",
     href: "https://pure.mpg.de/rest/items/item_3530697/component/file_3558979/content",
     tags: ["language", "computational", "behavioral"],
   },
   {
-    title: "Fedorenko, E., Duncan, J., & Kanwisher, N. (2013). Broad domain generality in focal regions of frontal and parietal cortex. PNAS, 110(41), 16616-16621.",
+    title: "Fedorenko, E., Duncan, J., & Kanwisher, N. (2013). Broad domain generality in focal regions of frontal and parietal cortex. *PNAS, 110*(41), 16616-16621.",
     href: "https://www.pnas.org/doi/pdf/10.1073/pnas.1315235110",
     tags: ["neuroimaging"],
     favorite: true,
   },
   {
-    title: "Fedorenko, E., Ivanova, A. A., & Regev, T. I. (2024). The language network as a natural kind within the broader landscape of the human brain. Nature Reviews Neuroscience, 25(5), 289-312.",
+    title: "Fedorenko, E., Ivanova, A. A., & Regev, T. I. (2024). The language network as a natural kind within the broader landscape of the human brain. *Nature Reviews Neuroscience, 25*(5), 289-312.",
     href: "https://www.nature.com/articles/s41583-024-00802-4",
     tags: ["language", "neuroimaging"],
   },
   {
-    title: "Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. (2024). Language is primarily a tool for communication rather than thought. Nature, 630(8017), 575-586.",
+    title: "Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. (2024). Language is primarily a tool for communication rather than thought. *Nature, 630*(8017), 575-586.",
     href: "https://www.nature.com/articles/s41586-024-07522-w",
     tags: ["language"],
   },
   {
-    title: "FeldmanHall, O., & Heffner, J. (2022). A generalizable framework for assessing the role of emotion during choice. American Psychologist, 77(9), 1017.",
+    title: "FeldmanHall, O., & Heffner, J. (2022). A generalizable framework for assessing the role of emotion during choice. *American Psychologist, 77*(9), 1017.",
     href: "https://static1.squarespace.com/static/56100827e4b0a8aca363cc5f/t/63b86dad78612c089553c06f/1673031085505/2022_AP_GeneralFrameworkEmotion.pdf",
     tags: ["emotion", "computational"],
     favorite: true,
   },
   {
-    title: "Heffner, J., & FeldmanHall, O. (2022). A probabilistic map of emotional experiences during competitive social interactions. Nature Communications, 13(1), 1718.",
+    title: "Heffner, J., & FeldmanHall, O. (2022). A probabilistic map of emotional experiences during competitive social interactions. *Nature Communications, 13*(1), 1718.",
     href: "https://www.nature.com/articles/s41467-022-29372-8.pdf",
     tags: ["emotion", "social", "computational"],
   },
   {
-    title: "Houlihan, S. D., Kleiman-Weiner, M., Hewitt, L. B., Tenenbaum, J. B., & Saxe, R. (2023). Emotion prediction as computation over a generative theory of mind. Philosophical Transactions of the Royal Society A, 381(2251), 20220047.",
+    title: "Houlihan, S. D., Kleiman-Weiner, M., Hewitt, L. B., Tenenbaum, J. B., & Saxe, R. (2023). Emotion prediction as computation over a generative theory of mind. *Philosophical Transactions of the Royal Society A, 381*(2251), 20220047.",
     href: "https://cbmm.mit.edu/sites/default/files/publications/houlihan2023computedappraisals_1.pdf",
     tags: ["emotion", "social", "computational"],
   },
   {
-    title: "Hoemann, K., Lee, Y., Kuppens, P., Gendron, M., & Boyd, R. L. (2023). Emotional granularity is associated with daily experiential diversity. Affective Science, 4(2), 291-306.",
+    title: "Hoemann, K., Lee, Y., Kuppens, P., Gendron, M., & Boyd, R. L. (2023). Emotional granularity is associated with daily experiential diversity. *Affective Science, 4*(2), 291-306.",
     href: "https://link.springer.com/article/10.1007/s42761-023-00185-2",
     tags: ["emotion", "behavioral"],
   },
   {
-    title: "Jackson, J. C., Watts, J., Henry, T. R., List, J. M., Forkel, R., Mucha, P. J., et al. (2019). Emotion semantics show both cultural variation and universal structure. Science, 366(6472), 1517-1522.",
+    title: "Jackson, J. C., Watts, J., Henry, T. R., List, J. M., Forkel, R., Mucha, P. J., et al. (2019). Emotion semantics show both cultural variation and universal structure. *Science, 366*(6472), 1517-1522.",
     href: "https://www.science.org/doi/10.1126/science.aaw8160",
     tags: ["language", "emotion", "culture"],
     favorite: true,
   },
   {
-    title: "Jackson, J. C., Rand, D., Lewis, K., Norton, M. I., & Gray, K. (2017). Agent-based modeling: A guide for social psychologists. Social Psychological and Personality Science, 8(4), 387-395.",
+    title: "Jackson, J. C., Rand, D., Lewis, K., Norton, M. I., & Gray, K. (2017). Agent-based modeling: A guide for social psychologists. *Social Psychological and Personality Science, 8*(4), 387-395.",
     href: "https://journals.sagepub.com/doi/pdf/10.1177/1948550617691100",
     tags: ["social", "computational", "behavioral"],
     favorite: true,
   },
   {
-    title: "Kroll, J. F., Bobb, S. C., & Hoshino, N. (2014). Two languages in mind: Bilingualism as a tool to investigate language, cognition, and the brain. Current Directions in Psychological Science, 23(3), 159-163.",
+    title: "Kroll, J. F., Bobb, S. C., & Hoshino, N. (2014). Two languages in mind: Bilingualism as a tool to investigate language, cognition, and the brain. *Current Directions in Psychological Science, 23*(3), 159-163.",
     href: "https://journals.sagepub.com/doi/pdf/10.1177/0963721414528511",
     tags: ["language"],
     favorite: true,
   },
   {
-    title: "Malik-Moraleda, S., Ayyash, D., Gallee, J., Affourtit, J., Hoffmann, M., Mineroff, Z., et al. (2022). An investigation across 45 languages and 12 language families reveals a universal language network. Nature Neuroscience, 25(8), 1014-1019.",
+    title: "Malik-Moraleda, S., Ayyash, D., Gallee, J., Affourtit, J., Hoffmann, M., Mineroff, Z., et al. (2022). An investigation across 45 languages and 12 language families reveals a universal language network. *Nature Neuroscience, 25*(8), 1014-1019.",
     href: "https://www.nature.com/articles/s41593-022-01114-5",
     tags: ["language", "neuroimaging"],
   },
   {
-    title: "Rubio-Fernandez, P., Berke, M. D., & Jara-Ettinger, J. (2025). Tracking minds in communication. Trends in Cognitive Sciences, 29(3), 269-281.",
+    title: "Rubio-Fernandez, P., Berke, M. D., & Jara-Ettinger, J. (2025). Tracking minds in communication. *Trends in Cognitive Sciences, 29*(3), 269-281.",
     href: "https://pure.mpg.de/rest/items/item_3623483_2/component/file_3627375/content",
     tags: ["language", "social", "computational", "conversation"],
   },
   {
-    title: "Teoh, Y. Y., & FeldmanHall, O. (2025). Deviations from normative emotion representation predicts social and affective dysfunction. PsyArXiv Preprints.",
+    title: "Teoh, Y. Y., & FeldmanHall, O. (2025). *Deviations from normative emotion representation predicts social and affective dysfunction*. PsyArXiv Preprints.",
     href: "https://osf.io/preprints/psyarxiv/23k8b_v1",
     tags: ["emotion", "social", "behavioral"],
     favorite: true,
   },
   {
-    title: "Tuckute, G., Kanwisher, N., & Fedorenko, E. (2024). Language in brains, minds, and machines. Annual Review of Neuroscience, 47, 277-301.",
+    title: "Tuckute, G., Kanwisher, N., & Fedorenko, E. (2024). Language in brains, minds, and machines. *Annual Review of Neuroscience, 47*, 277-301.",
     href: "https://www.annualreviews.org/content/journals/10.1146/annurev-neuro-120623-101142?TRACK=RSS",
     tags: ["language", "computational", "neuroimaging"],
   },
   {
-    title: "Wolna, A., Szewczyk, J., Diaz, M., Domagalik, A., Szwed, M., & Wodniecka, Z. (2024). Domain-general and language-specific contributions to speech production in a second language. Scientific Reports, 14(1), 57.",
+    title: "Wolna, A., Szewczyk, J., Diaz, M., Domagalik, A., Szwed, M., & Wodniecka, Z. (2024). Domain-general and language-specific contributions to speech production in a second language. *Scientific Reports, 14*(1), 57.",
     href: "https://www.nature.com/articles/s41598-023-49375-9.pdf",
     tags: ["language", "neuroimaging"],
     favorite: true,
   },
-  {"title": "Cooney, G., & Wheatley, T. (2025). Conversation. In D. T. Gilbert, S. T. Fiske, E. J. Finkel, & W. B. Mendes (Eds.), The handbook of social psychology (6th ed.). Situational Press.", "href": "https://doi.org/10.70400/ZKHH6259", "tags": ["language", "social", "conversation"]},
-  {"title": "FeldmanHall, O., & Chang, L. J. (2018). Social learning: Emotions aid in optimizing goal-directed social behavior. In Goal-directed decision making (pp. 309–330). Academic Press.", "href": "https://doi.org/10.1016/B978-0-12-812098-9.00014-0", "tags": ["emotion", "social", "computational"]},
-  {"title": "FeldmanHall, O., & Nassar, M. R. (2021). The computational challenge of social learning. Trends in Cognitive Sciences, 25(12), 1045–1057.", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8585698/", "tags": ["social", "computational", "behavioral"]},
-  {"title": "O’Nell, K. C., Sanchez, K. L., & Finn, E. S. (2025). Complex mutual adaptation in dyads’ semantic similarity trajectories predicts conversation success. PsyArXiv.", "href": "https://doi.org/10.31234/osf.io/t53fy_v1", "tags": ["language", "social", "computational", "conversation"]},
-  {"title": "Schloss, K. B. (2024). Color semantics in human cognition. Current Directions in Psychological Science, 33(1), 58–67.", "href": "https://doi.org/10.1177/09637214231208189", "tags": ["perception", "behavioral"], "favorite": true},
-  {"title": "Williams, C. C., Owen, L. L. W., Gunsilius, C., Nassar, M. R., & Petzschner, F. H. (2026). Computational signatures of pain chronification: Duration-dependent decision-making shifts across acute and chronic pain (Version 2). bioRxiv.", "href": "https://www.biorxiv.org/content/10.1101/2025.07.09.663993v2.abstract", "tags": ["computational", "behavioral"]},
-  {"title": "Wilson, R. C., & Collins, A. G. E. (2019). Ten simple rules for the computational modeling of behavioral data. eLife, 8, e49547.", "href": "https://elifesciences.org/articles/49547", "tags": ["computational", "behavioral"], "companion": {"label": "code & examples", "href": "https://github.com/AnneCollins/TenSimpleRulesModeling"}},
-  {"title": "Zada, Z., Goldstein, A., Michelmann, S., Simony, E., Price, A., Hasenfratz, L., et al. (2024). A shared model-based linguistic space for transmitting our thoughts from brain to brain in natural conversations. Neuron, 112(18), 3211–3222.e5.", "href": "https://doi.org/10.1016/j.neuron.2024.06.025", "tags": ["language", "social", "computational", "conversation", "neuroimaging"]},
+  {"title": "Cooney, G., & Wheatley, T. (2025). Conversation. In D. T. Gilbert, S. T. Fiske, E. J. Finkel, & W. B. Mendes (Eds.), *The handbook of social psychology* (6th ed.). Situational Press. https://doi.org/10.70400/ZKHH6259", "href": "https://doi.org/10.70400/ZKHH6259", "tags": ["language", "social", "conversation"]},
+  {"title": "FeldmanHall, O., & Chang, L. J. (2018). Social learning: Emotions aid in optimizing goal-directed social behavior. In *Goal-directed decision making* (pp. 309–330). Academic Press.", "href": "https://doi.org/10.1016/B978-0-12-812098-9.00014-0", "tags": ["emotion", "social", "computational"]},
+  {"title": "FeldmanHall, O., & Nassar, M. R. (2021). The computational challenge of social learning. *Trends in Cognitive Sciences, 25*(12), 1045–1057.", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8585698/", "tags": ["social", "computational", "behavioral"]},
+  {"title": "O’Nell, K. C., Sanchez, K. L., & Finn, E. S. (2025). *Complex mutual adaptation in dyads’ semantic similarity trajectories predicts conversation success*. PsyArXiv.", "href": "https://doi.org/10.31234/osf.io/t53fy_v1", "tags": ["language", "social", "computational", "conversation"]},
+  {"title": "Schloss, K. B. (2024). Color semantics in human cognition. *Current Directions in Psychological Science, 33*(1), 58–67.", "href": "https://doi.org/10.1177/09637214231208189", "tags": ["perception", "behavioral"], "favorite": true},
+  {"title": "Williams, C. C., Owen, L. L. W., Gunsilius, C., Nassar, M. R., & Petzschner, F. H. (2026). *Computational signatures of pain chronification: Duration-dependent decision-making shifts across acute and chronic pain* (Version 2). bioRxiv.", "href": "https://www.biorxiv.org/content/10.1101/2025.07.09.663993v2.abstract", "tags": ["computational", "behavioral"]},
+  {"title": "Wilson, R. C., & Collins, A. G. E. (2019). Ten simple rules for the computational modeling of behavioral data. *eLife, 8*, e49547.", "href": "https://elifesciences.org/articles/49547", "tags": ["computational", "behavioral"], "companion": {"label": "code & examples", "href": "https://github.com/AnneCollins/TenSimpleRulesModeling"}},
+  {"title": "Zada, Z., Goldstein, A., Michelmann, S., Simony, E., Price, A., Hasenfratz, L., et al. (2024). A shared model-based linguistic space for transmitting our thoughts from brain to brain in natural conversations. *Neuron, 112*(18), 3211–3222.e5.", "href": "https://doi.org/10.1016/j.neuron.2024.06.025", "tags": ["language", "social", "computational", "conversation", "neuroimaging"]},
 ];

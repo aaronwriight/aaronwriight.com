@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MusicTagline } from "@/components/site/music-tagline";
+import { postPanel } from "@/lib/voice-trial";
+import { SfiPostHeader } from "@/components/site/sfi-post-header";
 import { VentureShell } from "@/components/site/site-content";
-import { getSfiTagColor } from "@/lib/sfi-posts";
-import { formatVentureHeaderDate, getAllVentureEntries, getVentureEntry } from "@/lib/venture-entries";
+import { getAllVentureEntries, getVentureEntry } from "@/lib/venture-entries";
 
 const collectionLabels = {
   "northeast-115": "northeast 115",
@@ -38,38 +38,26 @@ export default async function VentureEntryPage({ params }: { params: Promise<{ s
 
   return (
     <VentureShell title={entry.subtitle} showTitle={false} backLink={["index", "/venture/index"]}>
-      {/* The post on its own solid panel at a reading width, centred; the contours stay on the page around it. */}
-      <div className="reading-panel mx-auto w-full max-w-3xl">
+      {/* The post at a reading width, centred, on its own sand panel or straight on the page (postPanel). */}
+      <div className={`${postPanel ? "reading-panel " : ""}mx-auto w-full max-w-3xl`}>
         <div className="not-prose">
-          <header className="border-b border-stone-300 pb-7 dark:border-stone-700">
-            <h1 className="font-serif text-2xl font-normal leading-tight text-stone-900 dark:text-stone-100 sm:text-3xl">{entry.title}</h1>
-            <p className="mt-3 font-serif text-base italic leading-6 text-stone-500 first-letter:lowercase sm:text-lg">{entry.subtitle}</p>
-            <p className="mt-3 text-xs leading-6 text-stone-450">
-              <time dateTime={`${entry.date}T${entry.time}`}>
-                {formatVentureHeaderDate(entry.date)} • {entry.time}
-              </time>{" "}
-              • {entry.location} • {entry.entry}
-            </p>
-            <p className="mt-1 text-xs leading-6 text-stone-450">
-              trip: {entry.trip ?? "to add"}
-            </p>
-            <MusicTagline music={entry.music} className="mt-1" />
-            {(entry.collections.length > 0 || entry.tags.length > 0) && (
-              <ul aria-label="post tags and collections" className="mt-2 flex flex-wrap gap-1.5">
-                {entry.collections.map((collection) => (
-                  <li key={`collection:${collection}`} className="tag-box text-olive">
-                    {formatCollection(collection)}
-                  </li>
-                ))}
-                {entry.tags.map((tag) => (
-                  <li key={`tag:${tag}`} className="tag-box" style={{ color: getSfiTagColor(tag) }}>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="mt-2 font-serif text-sm italic leading-6 text-stone-450">{entry.excerpt}</p>
-          </header>
+          {/* Laid out as on the journal's placards: the title and subtitle, then the collections and tags (venture
+              first), the music, and the date with the trip under it, in one row; the excerpt below. */}
+          <div className="border-b border-stone-300 pb-7 dark:border-stone-700">
+            <SfiPostHeader
+              post={entry}
+              large
+              card
+              journal="venture"
+              lead={entry.collections.map((collection) => (
+                <li key={`collection:${collection}`} className="tag-box text-olive">
+                  {formatCollection(collection)}
+                </li>
+              ))}
+              note={<>trip: {entry.trip ?? "to add"}</>}
+            />
+            <p className="mt-4 font-serif text-sm italic leading-6 text-stone-450">{entry.excerpt}</p>
+          </div>
         </div>
 
         <div

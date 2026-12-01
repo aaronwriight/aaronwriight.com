@@ -34,6 +34,14 @@ const icons: Record<Placard, React.ReactNode> = {
   ),
 };
 
+// A gloss in two set lines, broken after its first "and" ("Interpreting and / intuiting others"). Side by side, the lines
+// are kept as they are (.placard-gloss-line in globals.css), so a placard narrowing beside the one pointed at never
+// rewraps its text; stacked, they run on as one line.
+function glossLines(gloss: string): string[] {
+  const at = gloss.indexOf(" and ");
+  return at < 0 ? [gloss] : [gloss.slice(0, at + 4), gloss.slice(at + 5)];
+}
+
 // The three research trails as tabs: each tab is its embodied-conversation placard (.placard in globals.css), three
 // across, stacked on phones. Below, the chosen trail's question between two plain rules (only the placards carry the hues), like the
 // central question's above, then its paragraph.
@@ -73,7 +81,9 @@ export function ResearchTrailTabs({ trails }: { trails: Trail[] }) {
               <span className="placard-name">{trail.title}</span>
               <span className="placard-rel">{from} <b>{arrow}</b> {to}</span>
               <span className="placard-rule" aria-hidden="true" />
-              <span className="placard-gloss">{trail.gloss}</span>
+              <span className="placard-gloss">
+                {glossLines(trail.gloss).map((line, index) => <span key={index} className="placard-gloss-line">{index ? " " : ""}{line}</span>)}
+              </span>
             </button>
           );
         })}

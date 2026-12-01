@@ -1,24 +1,12 @@
-import Link from "next/link";
-import { NavigationList } from "@/components/site/navigation-list";
-import { SectionBar, WithSideMenu } from "@/components/site/site-bars";
-import { siteLinks, sectionLinks, type NavigationItem } from "@/data/navigation";
+import { SectionBanner, WithSideMenu } from "@/components/site/site-bars";
+import { sectionLinks, type NavigationItem } from "@/data/navigation";
+import { creativeMenu, sfiLinks } from "@/lib/creative-menu";
 import { readingMeasureTrial, typeScaleTrial } from "@/lib/voice-trial";
 
 
 // The article column, the full width between the bars' edges (the main site's frame, --site-max, narrower than Frame it
 // Wright's). Journal and venture posts keep a reading width on their own panels.
 export const articleClass = `prose prose-stone mx-auto min-w-0 w-full max-w-none text-left ${typeScaleTrial ? "type-scale" : "text-sm"}${readingMeasureTrial ? " measure" : ""} dark:prose-invert prose-headings:font-serif prose-headings:lowercase prose-a:text-olive prose-h2:text-sm prose-h2:font-medium prose-h2:tracking-normal prose-h2:normal-case`;
-
-// Where each section's name in its bar leads.
-export const sectionHomes: Record<string, string> = {
-  "cognitive science": "/cognitive-science",
-  creative: "/creative",
-  "scope for imagination": "/scope-for-imagination",
-  venture: "/venture",
-  literature: "/literature",
-  wiki: "/about",
-  contact: "/contact",
-};
 
 const creativeParentLinks = [
   ["projects", "/creative/projects"],
@@ -70,52 +58,11 @@ export function PageHeader({
   );
 }
 
-export function SiteMenu() {
-  return (
-    <aside className="space-y-5">
-      <span className="block lowercase tracking-widest">
-        home
-      </span>
-      <nav aria-label="Home pages">
-        <NavigationList items={siteLinks} />
-      </nav>
-    </aside>
-  );
-}
-
-export function SectionMenu({
-  title,
-  links,
-  parentLinks = [["home", "/"]],
-}: {
-  title: string;
-  links: NavigationItem[];
-  parentLinks?: string[][];
-}) {
-  return (
-    <aside className="space-y-5">
-      <span className="block lowercase tracking-widest">
-        {title}
-      </span>
-      {links.length > 0 && <nav aria-label={`${title} pages`}>
-        <NavigationList items={links} />
-      </nav>}
-      <nav aria-label="Parent sections" className="flex flex-col items-start gap-1 text-xs lowercase tracking-wider text-stone-500">
-        {parentLinks.map(([label, href]) => (
-          <Link key={href} href={href} className="whitespace-nowrap">
-            <span aria-hidden="true">← </span>{label}
-          </Link>
-        ))}
-      </nav>
-    </aside>
-  );
-}
-
 // Trial: the creative family's page titles and section headings in the upright serif, unspaced and a little larger
 // (no longer italic, Aaron's call, November 2026), science keeping its spaced mono ones. Empty the set to end the trial.
 const smoothHeaderSections = new Set(["creative", "scope for imagination", "venture", "literature"]);
 
-export function SectionPageShell({
+export async function SectionPageShell({
   section,
   links,
   parentLinks,
@@ -132,21 +79,17 @@ export function SectionPageShell({
   showTitle?: boolean;
   children: React.ReactNode;
 }) {
-  // The section's own bar (its name, its pages, sub-pages as drop-downs) sits under the site bar, in place of the side
-  // menu. Parent links become breadcrumbs: a creative project's sections show "creative /" before their name, and a
-  // page one level down (a back link such as "northeast 115") shows after it.
-  const parents = (parentLinks ?? []).filter(([, href]) => href !== "/");
-  const inCreative = section !== "creative" && parents.some(([, href]) => href === "/creative/projects");
-  const parent: [string, string] | undefined = inCreative ? ["creative", "/creative"] : undefined;
-  const near = parents.find(([, href]) => !(inCreative && href === "/creative/projects"));
-  const trail: [string, string] | undefined = near ? [near[0], near[1]] : undefined;
+  // The world's sand banner under the top bar, then the page beside its world's side panel; parent links become the
+  // panel's way back. Every page in the creative family has the creative world's whole menu, each project's own pages
+  // beneath it (creativeMenu), so a project's sub-pages are in reach from anywhere in the world.
+  // The world whose colour the page takes: the creative family's in plum; contact and the wiki in contact's blue.
+  const world = smoothHeaderSections.has(section) ? "creative" : section === "contact" || section === "wiki" ? "contact" : undefined;
   return (
     <>
-      {/* A section with a home of its own (contact) keeps the bar for its breadcrumb even with no pages to list. */}
-      {(links.length > 0 || sectionHomes[section]) && <SectionBar section={section} href={sectionHomes[section] ?? links[0].href} links={links} parent={parent} trail={trail} current={title} />}
-      <main className="flex-1" data-world={smoothHeaderSections.has(section) ? "creative" : undefined}>
+      <SectionBanner section={section} />
+      <main className="flex-1" data-world={world}>
       <div className="site-wrap py-11">
-        <WithSideMenu section={section} home={sectionHomes[section]} links={links} back={parentLinks}>
+        <WithSideMenu section={section} links={smoothHeaderSections.has(section) ? await creativeMenu() : links} back={parentLinks}>
         <article className={smoothHeaderSections.has(section) ? `${articleClass} headers-smooth` : articleClass}>
           {showTitle && <PageHeader title={title} subtitle={subtitle} />}
           <div className={showTitle ? "page-body mt-8 space-y-5" : "page-body space-y-5"}>{children}</div>
@@ -205,13 +148,7 @@ export function JournalShell({
   backLink?: [string, string];
   children: React.ReactNode;
 }) {
-  const journalLinks: NavigationItem[] = [
-    { label: "about", href: "/scope-for-imagination" },
-    { label: "index", href: "/scope-for-imagination/index", children:
-      years.map((year) => ({ label: String(year), href: `/scope-for-imagination/${year}` })),
-    },
-    { label: "newsletter", href: "/scope-for-imagination/newsletter" },
-  ];
+  const journalLinks = sfiLinks(years);
 
   return (
     <SectionPageShell section="scope for imagination" links={journalLinks} parentLinks={backLink ? [backLink, ...creativeParentLinks] : creativeParentLinks} title={title} subtitle={subtitle} showTitle={showTitle}>

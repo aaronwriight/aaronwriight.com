@@ -6,7 +6,8 @@ import {
   ProgressiveRevealControl,
   type ListBatchSize,
 } from "@/components/site/progressive-list-controls";
-import { SfiPostHeader, type SfiPostHeaderData } from "@/components/site/sfi-post-header";
+import { PostPlacard } from "@/components/site/post-placard";
+import type { SfiPostHeaderData } from "@/components/site/sfi-post-header";
 import { formatSfiMonth } from "@/lib/sfi-post-display";
 
 export type SfiPostListItem = SfiPostHeaderData & {
@@ -18,21 +19,12 @@ function comparePostsNewest(first: SfiPostListItem, second: SfiPostListItem): nu
   return chronology !== 0 ? chronology : second.entry.localeCompare(first.entry);
 }
 
+// Each month's posts on placards, as on creative's journal, set compact so a month's worth reads as a short stack.
 function PostRows({ posts }: { posts: readonly SfiPostListItem[] }) {
   return (
-    <div className="border-t border-stone-300 dark:border-stone-700">
+    <div className="grid gap-4">
       {posts.map((post) => (
-        <article
-          key={post.entry}
-          className="grid gap-x-10 gap-y-4 border-b border-stone-300 py-6 dark:border-stone-700 md:grid-cols-[minmax(0,1.1fr)_minmax(13rem,0.9fr)] md:items-end"
-        >
-          <SfiPostHeader post={post} href={`/scope-for-imagination/${post.entry}`} />
-          {post.excerpt ? (
-            <p className="m-0 max-w-sm font-serif text-xs italic leading-5 text-stone-450 md:justify-self-end">
-              {post.excerpt}
-            </p>
-          ) : null}
-        </article>
+        <PostPlacard key={post.entry} post={post} href={`/scope-for-imagination/${post.entry}`} journal="sfi" excerpt={post.excerpt} compact />
       ))}
     </div>
   );
