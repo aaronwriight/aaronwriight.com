@@ -3,7 +3,7 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
 const PHOTO = '/frame-it-wright-photography'
 // While true, the photography site is closed to the public: every photography address (on frameitwright.com and
 // under /frame-it-wright-photography) is served the under-construction page and nothing else. Set to false to open it.
-const PHOTOGRAPHY_UNDER_CONSTRUCTION = false
+const PHOTOGRAPHY_UNDER_CONSTRUCTION = true
 const CLOSED = `${PHOTO}/under-construction`
 const FIW = [{ type: 'host', value: 'frameitwright.com' }]
 // The sharing images Next.js serves from the section's own folder (opengraph-image-<hash>.jpg, twitter-image-<hash>.jpg).
