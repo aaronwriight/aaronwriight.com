@@ -8,7 +8,7 @@ export const researchFocus = {
 
 // Its three verbs are the three trails, in order.
 export const centralQuestion =
-  "How do interacting minds and bodies infer, regulate, and coordinate internal states to make meaning together?";
+  "How do interacting minds and bodies infer, regulate, and coordinate internal states to make meaning together through conversation?";
 
 // The three lines of inquiry, each with its research question.
 export const researchTrails = [
