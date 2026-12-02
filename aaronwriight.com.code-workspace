@@ -10,16 +10,10 @@
 			"path": "../../../../../life/writing"
 		},
 		{
-			"path": "../../../../../life/photography"
-		},
-		{
 			"path": "../../../_SCRIPTS/aesthetic_template"
 		},
 		{
 			"path": "../cogSlides"
-		},
-		{
-			"path": "../../../../../cb_ch_conversation"
 		},
 		{
 			"path": "../../../../cv"
@@ -32,6 +26,12 @@
 		},
 		{
 			"path": "../extended_language_network"
+		},
+		{
+			"path": "../../../../../embodied_conversation"
+		},
+		{
+			"path": "../../../../../photography"
 		}
 	],
 	"settings": {}
