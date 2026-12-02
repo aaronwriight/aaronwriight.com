@@ -12,7 +12,7 @@ export default function MentorshipPage() {
   return (
     <ScienceShell title="mentorship">
       <p>To me, science is <em>mentorship</em>.</p>
-      <p>Professionally, I pursue questions about how minds and bodies make meaning together in conversation.</p>
+      <p>Professionally, I pursue questions about how interacting minds and bodies facilitate conversation.</p>
       <p>
         Personally, I pursue others’ wellbeing and development through scientific and personal mentorship and experiential education – growth
         through facilitated activities, intentional reflection, and community discussion.
